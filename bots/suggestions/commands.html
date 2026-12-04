@@ -63,7 +63,7 @@
             <div class="cmd-grid">
                 <div class="cmd-card" data-name="sugerir suggest">
                     <code class="cmd-name">/sugerir</code>
-                    <p>Abre un formulario (modal) para que el usuario escriba su sugerencia. El bot la publica en el canal configurado con los botones de votación.</p>
+                    <p>Abre un formulario (modal) para que el usuario escriba su sugerencia. El bot la publica en el canal configurado con los botones de votación y crea un hilo de debate.</p>
                 </div>
                 <div class="cmd-card" data-name="help">
                     <code class="cmd-name">/help</code>
@@ -86,14 +86,14 @@
                         <code class="cmd-name">/setup</code>
                         <span style="font-size:0.75rem; color:var(--color-muted); border:1px solid var(--color-border); padding:2px 6px; border-radius:4px;">Sin voto</span>
                     </div>
-                    <p>Configura el canal donde se enviarán las sugerencias y elige el idioma del servidor (Español o Inglés).</p>
+                    <p>Configura el canal de sugerencias, el idioma (es/en) y el canal de logs privado para el staff.</p>
                 </div>
                 <div class="cmd-card" data-name="config">
                     <div style="display:flex; justify-content:space-between; align-items:start;">
                         <code class="cmd-name">/config</code>
                         <span style="font-size:0.75rem; color:var(--color-muted); border:1px solid var(--color-border); padding:2px 6px; border-radius:4px;">Sin voto</span>
                     </div>
-                    <p>Muestra un resumen de la configuración actual del servidor (canal, idioma, roles de staff, color del embed y mensaje extra).</p>
+                    <p>Muestra un resumen de la configuración actual del servidor (canal, idioma, logs, roles de staff, color, mensaje extra y modo chat).</p>
                 </div>
                 <div class="cmd-card" data-name="setup-staff">
                     <div style="display:flex; justify-content:space-between; align-items:start;">
@@ -116,12 +116,19 @@
                     </div>
                     <p>Activa o desactiva el modo chat. Si está activo, los usuarios pueden escribir directamente en el canal para sugerir sin usar el comando.</p>
                 </div>
+                <div class="cmd-card" data-name="blacklist-list">
+                    <div style="display:flex; justify-content:space-between; align-items:start;">
+                        <code class="cmd-name">/blacklist-list</code>
+                        <span style="font-size:0.75rem; color:var(--color-muted); border:1px solid var(--color-border); padding:2px 6px; border-radius:4px;">Sin voto</span>
+                    </div>
+                    <p>Muestra una lista paginada de todos los usuarios en la lista negra del servidor, con la razón y la fecha de bloqueo.</p>
+                </div>
                 <div class="cmd-card" data-name="reset-setup">
                     <div style="display:flex; justify-content:space-between; align-items:start;">
                         <code class="cmd-name">/reset-setup</code>
                         <span style="font-size:0.75rem; color:var(--color-accent); border:1px solid rgba(245,185,66,.3); padding:2px 6px; border-radius:4px; background:rgba(245,185,66,.1);">Requiere voto</span>
                     </div>
-                    <p>Borra toda la configuración del servidor (canal, idioma, staff y personalización). No borra las sugerencias ni la lista negra.</p>
+                    <p>Borra toda la configuración del servidor (canal, idioma, logs, staff y personalización). No borra las sugerencias ni la lista negra.</p>
                 </div>
             </div>
         </section>
@@ -146,10 +153,6 @@
                 <div class="cmd-card" data-name="suggestion_blacklist_remove">
                     <code class="cmd-name">/suggestion_blacklist_remove</code>
                     <p>Remueve a un usuario de la lista negra del servidor.</p>
-                </div>
-                <div class="cmd-card" data-name="blacklist-list">
-                    <code class="cmd-name">/blacklist-list</code>
-                    <p>Muestra una lista paginada (con botones ◀ y ▶) de todos los usuarios en la lista negra, con la razón y la fecha de bloqueo.</p>
                 </div>
             </div>
         </section>

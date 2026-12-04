@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Suggestions Bot — EstrellaStudios</title>
-    <meta name="description" content="Suggestions Bot es un bot de Discord multi-servidor y bilingüe para gestionar ideas con votaciones persistentes. Desarrollado por EstrellaStudios.">
+    <meta name="description" content="Suggestions Bot es un bot de Discord multi-servidor y bilingüe para gestionar ideas con votaciones persistentes, hilos de debate y logs privados. Desarrollado por EstrellaStudios.">
     <link rel="icon" href="../../assets/img/logo.png" type="image/png">
     <link rel="apple-touch-icon" href="../../assets/img/logo.png">
     <link rel="stylesheet" href="../../assets/css/style.css">
@@ -55,29 +55,31 @@
             
             <div style="margin-top: 20px;">
                 <h3>1. Envía una idea</h3>
-                <p>Cualquier usuario puede usar el comando <code>/sugerir</code> para enviar una propuesta.</p>
+                <p>Cualquier usuario puede usar el comando <code>/sugerir</code> o escribir en el canal si el modo chat está activo.</p>
                 
                 <h3>2. La comunidad vota</h3>
-                <p>La sugerencia se publica en un canal con botones para <strong>Votar a Favor ✅</strong> o <strong>Votar en Contra ❌</strong>. Los resultados y porcentajes se actualizan en tiempo real.</p>
+                <p>La sugerencia se publica en un canal con botones para <strong>Votar a Favor ✅</strong> o <strong>Votar en Contra ❌</strong>. Los resultados y porcentajes se actualizan en tiempo real. Además, se crea un <strong>hilo automático</strong> para debatir la idea.</p>
                 
                 <h3>3. El staff decide</h3>
-                <p>Los administradores revisan la propuesta y pueden usar comandos para <strong>Aceptarla</strong> (el mensaje se vuelve verde) o <strong>Rechazarla</strong> (se vuelve rojo), cerrando la votación automáticamente.</p>
+                <p>Los administradores revisan la propuesta y pueden usar comandos para <strong>Aceptarla</strong> (el mensaje se vuelve verde) o <strong>Rechazarla</strong> (se vuelve rojo), cerrando la votación automáticamente. El autor recibe un <strong>Mensaje Directo (DM)</strong> con el resultado.</p>
             </div>
         </section>
 
         <section class="card">
             <h2>Características destacadas</h2>
             <ul class="features">
-                <li><strong>Diseño elegante</strong>: Las sugerencias se muestran en embeds limpios con barras de progreso para ver el porcentaje de votos.</li>
-                <li><strong>Persistencia total</strong>: Los votos se guardan en una base de datos. Si el bot se reinicia, ¡nadie pierde su voto!</li>
+                <li><strong>Hilos de Debate Automáticos</strong>: Cada sugerencia crea un hilo para que la comunidad debata sin llenar el canal principal.</li>
+                <li><strong>Logs Privados para el Staff</strong>: Las decisiones de aceptar o denegar se registran en un canal privado solo visible para el staff.</li>
+                <li><strong>Notificaciones por DM</strong>: El autor de la sugerencia recibe un Mensaje Directo con el resultado y un enlace a su sugerencia original.</li>
+                <li><strong>Diseño elegante</strong>: Las sugerencias se muestran en embeds limpios con barras de progreso visuales.</li>
+                <li><strong>Persistencia total</strong>: Los votos se guardan en una base de datos PostgreSQL. Si el bot se reinicia, ¡nadie pierde su voto!</li>
                 <li><strong>Anti-Doble Voto</strong>: Cada usuario solo puede votar una vez. Si cambia de opinión, el bot actualiza su voto automáticamente.</li>
-                <li><strong>Control de Spam</strong>: Incluye un sistema de <strong>Lista Negra (Blacklist)</strong> para que los administradores puedan bloquear a usuarios que hagan mal uso del sistema.</li>
-                <li><strong>Bilingüe</strong>: El bot se adapta al idioma del servidor. Puedes configurarlo en <strong>Español</strong> o <strong>Inglés</strong> fácilmente.</li>
-                <li><strong>Roles de Staff Personalizados</strong>: Añade roles específicos (además de los Admins) para gestionar sugerencias con <code>/setup-staff</code>.</li>
-                <li><strong>Personalización del Embed</strong>: Cambia el color del embed y añade un mensaje sutil al pie con <code>/custom-embed</code>.</li>
+                <li><strong>Control de Spam</strong>: Incluye un sistema de <strong>Lista Negra</strong> para bloquear a usuarios problemáticos.</li>
+                <li><strong>Bilingüe</strong>: El bot se adapta al idioma del servidor (Español o Inglés).</li>
+                <li><strong>Roles de Staff Personalizados</strong>: Añade roles específicos para gestionar sugerencias con <code>/setup-staff</code>.</li>
                 <li><strong>Modo Chat</strong>: Los usuarios también pueden escribir directamente en el canal para sugerir (actívalo con <code>/toggle-chat</code>).</li>
-                <li><strong>Panel de Configuración</strong>: Consulta la configuración del bot en tu servidor de un vistazo con <code>/config</code>.</li>
-                <li><strong>Reinicio Seguro</strong>: Empieza de cero sin perder las sugerencias ni la lista negra con <code>/reset-setup</code>.</li>
+                <li><strong>Personalización del Embed</strong>: Cambia el color y añade un mensaje extra con <code>/custom-embed</code>.</li>
+                <li><strong>Sistema Anti-Crash</strong>: Cualquier error inesperado es capturado y enviado a un canal privado.</li>
             </ul>
         </section>
 
@@ -85,7 +87,6 @@
             <h2>Estado en tiempo real</h2>
             <p>Apoya a Suggestions Bot y ayúdanos a crecer votando por él en DiscoListing:</p>
             
-            <!-- WIDGET DE DISCOLISTING -->
             <div style="margin-top: 20px; max-width: 420px; width: 100%;">
                 <iframe 
                     src="https://discolisting.com/embed/bot/suggestions-bot?template=spotlight&theme=dark&accent=7c6cf2&corners=round&font=system&background=gradient&bgStart=190c48&bgEnd=000000&textColor=f4f3fa&angle=135&backgroundOpacity=100&show=admvtb&buttons=join%2Cvote%2Cview&primary=vote" 
