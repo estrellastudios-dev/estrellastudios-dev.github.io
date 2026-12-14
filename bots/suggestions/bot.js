@@ -34,7 +34,15 @@ if (editor) {
     }
     let saved = snapshot();
     function render() {
-        const state = el.state.selectedIndex;
+        const state = Number(el.state.value);
+        editor.querySelectorAll('[data-state]').forEach(button => {
+            button.setAttribute('aria-pressed', button.dataset.state === el.state.value);
+        });
+        editor.querySelectorAll('[data-setting]').forEach(button => {
+            const active = el['setting'+button.dataset.setting].value === '1';
+            button.setAttribute('aria-pressed', active);
+            button.querySelector('span').textContent = active ? (en ? 'Yes' : 'Sí') : 'No';
+        });
         el.color.value = colors[state];
         document.querySelector('.embed').style.borderColor = colors[state];
         ['header', 'title', 'extra', 'foot'].forEach((id, i) => {
@@ -42,14 +50,16 @@ if (editor) {
         });
         get('thumb').hidden = el.image.selectedIndex === 2;
         get('thumb').src = el.image.selectedIndex === 1
-            ? 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#5865f2"/><text x="22" y="30" text-anchor="middle" font-size="24" fill="white">A</text></svg>')
+            ? '../../assets/img/bots/harin.png'
             : '../../assets/img/logo.png';
         const up = 8 + Number(vote === 1);
         const down = 2 + Number(vote === -1);
         const percent = Math.round(100 * up / (up + down));
-        document.querySelector('.meter div').style.width = percent + '%';
-        get('result').textContent = el.state.options[state].text + ' · ▲ ' + up + ' (' + percent + '%) · ▼ ' + down + ' (' + (100-percent) + '%)';
+        get('result').textContent = (en ? 'Total votes: ' : 'Total de votos: ') + (up + down);
         for (const [id, value] of [['yes', 1], ['no', -1]]) {
+            const ratio = value === 1 ? percent : 100 - percent;
+            get(id).querySelector('.track span').style.width = ratio + '%';
+            get(id).querySelector('.count').textContent = (value === 1 ? up : down) + (en ? ' votes (' : ' votos (') + ratio + '%)';
             get(id).disabled = state !== 0;
             get(id).setAttribute('aria-pressed', vote === value);
         }
@@ -57,8 +67,29 @@ if (editor) {
     get('yes').onclick = () => { vote = 1; render(); };
     get('no').onclick = () => { vote = -1; render(); };
     const status = editor.querySelector('output');
+    editor.querySelectorAll('[aria-controls]').forEach(button => {
+        button.onclick = () => {
+            const open = button.getAttribute('aria-expanded') !== 'true';
+            editor.querySelectorAll('[aria-controls]').forEach(item => {
+                const show = item === button && open;
+                item.setAttribute('aria-expanded', show);
+                get(item.getAttribute('aria-controls')).hidden = !show;
+            });
+        };
+    });
+    editor.querySelectorAll('[data-state], [data-setting]').forEach(button => {
+        button.onclick = () => {
+            if (button.hasAttribute('data-state')) el.state.value = button.dataset.state;
+            else {
+                const setting = el['setting'+button.dataset.setting];
+                setting.value = setting.value === '1' ? '0' : '1';
+            }
+            status.value = '';
+            render();
+        };
+    });
     editor.oninput = event => {
-        if (event.target === el.color) colors[el.state.selectedIndex] = el.color.value;
+        if (event.target === el.color) colors[Number(el.state.value)] = el.color.value;
         status.value = '';
         render();
     };
@@ -73,10 +104,41 @@ if (editor) {
         status.value = '';
         render();
     };
-    editor.onreset = () => {
+    editor.onreset = event => {
+        event.preventDefault();
+        for (let i = 0; i < 4; i++) el['text'+i].value = el['text'+i].defaultValue;
+        el.image.selectedIndex = 1;
         colors = defaults.slice();
         status.value = '';
-        setTimeout(render, 0);
+        render();
     };
     render();
+}
+
+const published = document.getElementById('published');
+if (published) {
+    const english = document.documentElement.lang === 'en';
+    const draft = published.querySelector('#draft');
+    const buttons = published.querySelectorAll('[data-vote]');
+    const results = published.querySelectorAll('.ballot > div');
+    const startingVotes = [8, 2];
+    function showVote(choice) {
+        const total = startingVotes[0] + startingVotes[1] + Number(Boolean(choice));
+        const idea = draft.value.trim();
+        published.querySelector('#message-text').textContent = idea || '…';
+        buttons.forEach((button, index) => {
+            const selected = Number(button.dataset.vote) === choice;
+            button.disabled = !idea;
+            button.setAttribute('aria-pressed', selected);
+            const count = startingVotes[index] + Number(selected);
+            const percent = Math.round(100 * count / total);
+            results[index].querySelector('.track span').style.width = percent + '%';
+            results[index].querySelector('.count').textContent = count + (english ? ' votes (' : ' votos (') + percent + '%)';
+        });
+        published.querySelector('#total').textContent = (english ? 'Total votes: ' : 'Total de votos: ') + total
+            + (choice === 1 ? (english ? ' · For' : ' · A favor') : choice === -1 ? (english ? ' · Against' : ' · En contra') : '');
+    }
+    buttons.forEach(button => button.onclick = () => showVote(Number(button.dataset.vote)));
+    draft.oninput = published.querySelector('#restart').onclick = () => showVote(0);
+    showVote(0);
 }

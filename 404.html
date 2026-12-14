@@ -8,26 +8,37 @@
     <link rel="apple-touch-icon" href="/assets/img/logo.png">
     <link rel="stylesheet" href="/assets/css/style.css">
 </head>
-<body>
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="/" class="brand">
-                <img src="/assets/img/logo.png" alt="EstrellaStudios" height="32">
-                <span>EstrellaStudios</span>
-            </a>
-            <ul class="nav-links">
-                <li><a href="/">Inicio</a></li>
-                <li><a href="/bots/">Bots</a></li>
-            </ul>
-        </div>
-    </nav>
+<body id="top">
+    <nav class="navbar" aria-label="Principal">
+    <div class="nav-container">
+        <a href="/index.html" class="brand"><img src="/assets/img/logo.png" alt="" height="34">EstrellaStudios</a>
+        <ul class="nav-links" id="navigation">
+            <li><a href="/index.html">Inicio</a></li>
+            <li><a href="/bots/">Bots</a></li>
+            <li><a href="/index.html#about">El estudio</a></li>
+            <li><a href="https://discord.gg/yXWedmuSxE" target="_blank" rel="noopener">Soporte ↗</a></li>
+        </ul>
 
-    <section class="section" style="text-align:center; padding-top:100px;">
-        <div class="container">
-            <h1 style="font-size:5rem; letter-spacing:-2px;">404</h1>
-            <p class="section-subtitle" style="margin:0 auto 32px;">La página que buscas no existe o ha sido movida.</p>
+        <button class="nav-toggle" aria-controls="navigation" aria-label="Menú" onclick="document.body.classList.toggle('nav-open')">☰</button>
+    </div>
+</nav>
+
+
+    <main class="container section">
+<header class="orbit"><div>
+            <span class="eyebrow">✦ &nbsp; Error 404</span><h1>Página no encontrada</h1>
+            <p class="section-subtitle" >No encontramos esa página. Puede que el enlace haya cambiado.</p>
             <a href="/" class="btn btn-primary">Volver al inicio</a>
-        </div>
-    </section>
+        <a class="btn btn-secondary" href="/bots/">Ver los bots</a></div><div class="sky" aria-hidden="true"><div class="planet"></div><div class="ring"></div><span>✦</span><span>✦</span><span>✧</span></div></header></main>
+<script src="/assets/js/main.js"></script><footer class="footer">
+    <div class="container footer-grid">
+        <div><a href="/index.html" class="brand"><img src="/assets/img/logo.png" height="32" alt="">EstrellaStudios</a>
+        <p class="footer-text">Creamos Harin y Suggestions Bot.</p></div>
+        <div><strong>El estudio</strong><ul><li><a href="/index.html#about">Sobre nosotros</a></li><li><a href="/estudio/privacy.html">Privacidad</a></li><li><a href="/estudio/terms.html">Términos</a></li></ul></div>
+        <div><strong>Nuestros bots</strong><ul><li><a href="/bots/harin/">Harin</a></li><li><a href="/bots/suggestions/index.html">Suggestions Bot</a></li></ul></div>
+        <div><strong>Comunidad</strong><ul><li><a href="https://discord.gg/yXWedmuSxE">Servidor de soporte ↗</a></li><li><a href="#top">Volver arriba ↑</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© 2026 EstrellaStudios. Todos los derechos reservados.</div>
+</footer>
 </body>
 </html>

@@ -9,22 +9,26 @@
     <link rel="apple-touch-icon" href="../../assets/img/logo.png">
     <link rel="stylesheet" href="../../assets/css/style.css">
 </head>
-<body>
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="../../index.html" class="brand">
-                <img src="../../assets/img/logo.png" alt="EstrellaStudios" height="32">
-                <span>EstrellaStudios</span>
-            </a>
-            <button class="nav-toggle" aria-label="Abrir menú" onclick="document.body.classList.toggle('nav-open')">☰</button>
-            <ul class="nav-links">
-                <li><a href="../../index.html">Inicio</a></li>
-                <li><a href="../">Bots</a></li>
-                <li><a href="index.html" class="active">Harin</a></li>
-                <li><a href="commands.html">Comandos</a></li>
-            </ul>
-        </div>
-    </nav>
+<body id="top">
+    <nav class="navbar" aria-label="Principal">
+    <div class="nav-container">
+        <a href="../../index.html" class="brand"><img src="../../assets/img/logo.png" alt="" height="34">EstrellaStudios</a>
+        <ul class="nav-links" id="navigation">
+            <li><a href="../../index.html">Inicio</a></li>
+            <li><a href="../../bots/">Bots</a></li>
+            <li><a href="../../index.html#about">El estudio</a></li>
+            <li><a href="https://discord.gg/yXWedmuSxE" target="_blank" rel="noopener">Soporte ↗</a></li>
+        </ul>
+
+        <button class="nav-toggle" aria-controls="navigation" aria-label="Menú" onclick="document.body.classList.toggle('nav-open')">☰</button>
+    </div>
+</nav>
+<nav class="product-nav" aria-label="Harin"><div class="container">
+    <a href="index.html" class="active" aria-current="page">Harin</a>
+    <a href="commands.html">Comandos</a>
+    <a href="privacy.html">Privacidad</a>
+    <a href="terms.html">Términos</a>
+</div></nav>
 
     <header class="hero-bot">
         <div class="bot-header">
@@ -32,7 +36,7 @@
                  onerror="this.style.display='none'">
             <div>
                 <h1>Harin</h1>
-                <p class="tagline">Bot multifuncional por EstrellaStudios</p>
+                <p class="tagline">Niveles, sorteos y moderación para tu servidor de Discord.</p>
             </div>
         </div>
         <a href="https://discord.com/oauth2/authorize?client_id=786265734493503530&scope=bot%20applications.commands"
@@ -44,33 +48,37 @@
     <main class="container section">
         <section class="card">
             <h2>Comandos</h2>
-            <p>Harin cuenta con más de 60 comandos slash organizados por categorías: economía, niveles, moderación, sorteos y más.</p>
+            <p>¿Quieres consultar un perfil o revisar una advertencia? Busca el comando por nombre o filtra la lista por categoría.</p>
             <a href="commands.html" class="btn btn-primary" style="margin-top:12px;">
                 Ver todos los comandos
             </a>
         </section>
 
         <section class="card">
-            <h2>Estado en tiempo real</h2>
-            <p>Apoya a Harin y ayúdanos a crecer votando por él en DiscoListing:</p>
-            
+            <h2>Harin en DiscoListing y Top.gg</h2>
+            <p>Consulta las fichas de Harin en ambos directorios. También puedes votar desde DiscoListing.</p>
+
             <!-- WIDGET DE DISCOLISTING (IFRAME PARA HARIN) -->
-            <div style="margin-top: 20px; max-width: 420px; width: 100%;">
-                <iframe 
-                    src="https://discolisting.com/embed/bot/harin?template=spotlight&theme=dark&accent=ef4444&corners=round&font=system&background=gradient&bgStart=7b0011&bgEnd=000000&textColor=f4f3fa&angle=135&backgroundOpacity=100&show=admvtb&buttons=join%2Cvote%2Cview&primary=vote" 
-                    width="100%" 
-                    height="316" 
-                    frameborder="0" 
+            <div class="directories">
+                <iframe
+                    src="https://discolisting.com/embed/bot/harin?template=spotlight&theme=dark&accent=ef4444&corners=round&font=system&background=gradient&bgStart=7b0011&bgEnd=000000&textColor=f4f3fa&angle=135&backgroundOpacity=100&show=admvtb&buttons=join%2Cvote%2Cview&primary=vote"
+                    width="100%"
+                    height="316"
+                    frameborder="0"
                     style="border: none; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.25); background: transparent;"
                     title="Harin en DiscoListing"
                     loading="lazy">
                 </iframe>
+                <a href="https://top.gg/bot/786265734493503530" target="_blank" rel="noopener">
+                    <img src="https://top.gg/api/widget/786265734493503530.svg" alt="Harin en Top.gg" loading="lazy">
+                    Ver Harin en Top.gg ↗
+                </a>
             </div>
         </section>
 
         <section class="card">
             <h2>Documentación legal</h2>
-            <p>Conoce las políticas de Harin y las condiciones de uso:</p>
+            <p>Aquí explicamos qué información guarda Harin, para qué la usa y qué reglas se aplican en tu servidor.</p>
             <div class="links">
                 <a href="privacy.html" class="link-card">
                     <strong>Política de Privacidad</strong>
@@ -84,7 +92,7 @@
         </section>
 
         <section class="card">
-            <h2>Características</h2>
+            <h2>Qué puedes hacer con Harin</h2>
             <ul class="features">
                 <li><strong>Economía</strong>: monedas, banco, tienda, apuestas, trabajo, robos y pagos entre usuarios.</li>
                 <li><strong>Niveles</strong>: experiencia, rangos, perfiles y tablas de clasificación.</li>
@@ -97,8 +105,15 @@
     </main>
 
     <footer class="footer">
-        <div class="footer-bottom">© 2026 EstrellaStudios</div>
-    </footer>
+    <div class="container footer-grid">
+        <div><a href="../../index.html" class="brand"><img src="../../assets/img/logo.png" height="32" alt="">EstrellaStudios</a>
+        <p class="footer-text">Creamos Harin y Suggestions Bot.</p></div>
+        <div><strong>El estudio</strong><ul><li><a href="../../index.html#about">Sobre nosotros</a></li><li><a href="../../estudio/privacy.html">Privacidad</a></li><li><a href="../../estudio/terms.html">Términos</a></li></ul></div>
+        <div><strong>Nuestros bots</strong><ul><li><a href="../../bots/harin/">Harin</a></li><li><a href="../../bots/suggestions/index.html">Suggestions Bot</a></li></ul></div>
+        <div><strong>Comunidad</strong><ul><li><a href="https://discord.gg/yXWedmuSxE">Servidor de soporte ↗</a></li><li><a href="#top">Volver arriba ↑</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© 2026 EstrellaStudios. Todos los derechos reservados.</div>
+</footer>
     <script src="../../assets/js/main.js"></script>
 </body>
 </html>

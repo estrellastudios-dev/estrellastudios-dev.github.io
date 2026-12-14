@@ -11,18 +11,34 @@
 <script defer src="../../assets/js/main.js"></script>
 <script defer src="bot.js"></script>
 </head>
-<body>
-<nav class="navbar"><div class="nav-container">
-<a href="../../index.html" class="brand"><img src="../../assets/img/logo.png" alt="" height="32">EstrellaStudios</a>
-<a class="language" hreflang="en" href="commands.en.html">English</a>
-<button class="nav-toggle" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
-<ul class="nav-links"><li><a href="../../index.html">Inicio</a></li><li><a href="../">Bots</a></li><li><a href="index.html">Suggestions Bot</a></li><li><a href="commands.html">Comandos</a></li></ul>
+<body id="top">
+<nav class="navbar" aria-label="Principal">
+    <div class="nav-container">
+        <a href="../../index.html" class="brand"><img src="../../assets/img/logo.png" alt="" height="34">EstrellaStudios</a>
+        <ul class="nav-links" id="navigation">
+            <li><a href="../../index.html">Inicio</a></li>
+            <li><a href="../../bots/">Bots</a></li>
+            <li><a href="../../index.html#about">El estudio</a></li>
+            <li><a href="https://discord.gg/yXWedmuSxE" target="_blank" rel="noopener">Soporte ↗</a></li>
+        </ul>
+        <a class="language" hreflang="en" href="commands.en.html">English</a>
+        <button class="nav-toggle" aria-controls="navigation" aria-label="Menú" onclick="document.body.classList.toggle('nav-open')">☰</button>
+    </div>
+</nav>
+<nav class="product-nav" aria-label="Suggestions Bot"><div class="container">
+    <a href="index.html">Suggestions Bot</a>
+    <a href="commands.html" class="active" aria-current="page">Comandos</a>
+    <a href="privacy.html">Privacidad</a>
+    <a href="terms.html">Términos</a>
 </div></nav>
 <main class="container section">
-<div class="actions"><h1>Comandos · Suggestions Bot</h1><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1244043863379808328&amp;scope=bot%20applications.commands">Invitar al bot</a></div>
+<header class="hero-bot">
+<div class="bot-header"><img class="bot-avatar" src="../../assets/img/bots/suggestions.png" alt="">
+<div><h1>Comandos de Suggestions Bot</h1><p class="tagline">Busca por nombre o por tema, por ejemplo «hilos». Si quieres acotar los resultados, elige una categoría.</p></div></div>
+<a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1244043863379808328&amp;scope=bot%20applications.commands">Invitar al bot</a></header>
 <div class="search-wrap"><input type="search" class="search-input" id="cmd-search" aria-label="Buscar" placeholder="Buscar comandos…"></div>
 <div class="filters"><button class="filter-btn active" data-group="0">Todos</button><button class="filter-btn" data-group="1">Comunidad</button><button class="filter-btn" data-group="2">Configuración</button><button class="filter-btn" data-group="3">Moderación</button></div>
-<p hidden id="empty">No se encontraron comandos.</p>
+<p hidden id="empty">No hay coincidencias. Prueba otra palabra o selecciona «Todos».</p>
 <section class="cmd-category"><h2 class="cmd-title">Comunidad</h2>
 <div class="cmd-grid"><div class="cmd-card"><code class="cmd-name">/sugerir /suggest</code><p>Envía una idea de hasta 1000 caracteres en un solo campo.</p></div>
 <div class="cmd-card"><code class="cmd-name">/help</code><p>Consulta la ayuda del bot.</p></div>
@@ -39,6 +55,14 @@
 <div class="cmd-card"><code class="cmd-name">/suggestion_blacklist_remove</code><p>Permite que un usuario vuelva a sugerir.</p></div>
 <div class="cmd-card"><code class="cmd-name">/blacklist-list</code><p>Consulta la lista de usuarios bloqueados.</p></div></div></section>
 </main>
-<footer class="footer"><div class="actions"><a href="index.html">Suggestions Bot</a> <a href="commands.html">Comandos</a> <a href="privacy.html">Política de privacidad</a> <a href="terms.html">Términos y condiciones</a> <a href="https://discord.gg/yXWedmuSxE">Soporte</a></div>
-<div class="footer-bottom">© 2026 EstrellaStudios · Suggestions Bot / BlommamPro</div></footer>
+<footer class="footer">
+    <div class="container footer-grid">
+        <div><a href="../../index.html" class="brand"><img src="../../assets/img/logo.png" height="32" alt="">EstrellaStudios</a>
+        <p class="footer-text">Creamos Harin y Suggestions Bot.</p></div>
+        <div><strong>El estudio</strong><ul><li><a href="../../index.html#about">Sobre nosotros</a></li><li><a href="../../estudio/privacy.html">Privacidad</a></li><li><a href="../../estudio/terms.html">Términos</a></li></ul></div>
+        <div><strong>Nuestros bots</strong><ul><li><a href="../../bots/harin/">Harin</a></li><li><a href="../../bots/suggestions/index.html">Suggestions Bot</a></li></ul></div>
+        <div><strong>Comunidad</strong><ul><li><a href="https://discord.gg/yXWedmuSxE">Servidor de soporte ↗</a></li><li><a href="#top">Volver arriba ↑</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© 2026 EstrellaStudios · Suggestions Bot / BlommamPro. Todos los derechos reservados.</div>
+</footer>
 </body></html>

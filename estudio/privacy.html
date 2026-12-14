@@ -9,25 +9,26 @@
     <link rel="apple-touch-icon" href="../assets/img/logo.png">
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
-<body>
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="../index.html" class="brand">
-                <img src="../assets/img/logo.png" alt="EstrellaStudios" height="32">
-                <span>EstrellaStudios</span>
-            </a>
-            <button class="nav-toggle" aria-label="Abrir menú" onclick="document.body.classList.toggle('nav-open')">☰</button>
-            <ul class="nav-links">
-                <li><a href="../index.html">Inicio</a></li>
-                <li><a href="../bots/">Bots</a></li>
-                <li><a href="../index.html#about">Sobre nosotros</a></li>
-            </ul>
-        </div>
-    </nav>
+<body id="top">
+    <nav class="navbar" aria-label="Principal">
+    <div class="nav-container">
+        <a href="../index.html" class="brand"><img src="../assets/img/logo.png" alt="" height="34">EstrellaStudios</a>
+        <ul class="nav-links" id="navigation">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="../bots/">Bots</a></li>
+            <li><a href="../index.html#about">El estudio</a></li>
+            <li><a href="https://discord.gg/yXWedmuSxE" target="_blank" rel="noopener">Soporte ↗</a></li>
+        </ul>
+
+        <button class="nav-toggle" aria-controls="navigation" aria-label="Menú" onclick="document.body.classList.toggle('nav-open')">☰</button>
+    </div>
+</nav>
+
 
     <main class="container section">
-        <article class="card">
-            <h1>Política de Privacidad de EstrellaStudios</h1>
+        <header class="orbit"><div><span class="eyebrow">✦ &nbsp; EstrellaStudios</span>
+<h1>Política de Privacidad de EstrellaStudios</h1></div><div class="sky" aria-hidden="true"><div class="planet"></div><div class="ring"></div><span>✦</span><span>✦</span><span>✧</span></div></header>
+<article class="card">
             <p class="last-updated">Última actualización: <time datetime="2026-11-03">3 de noviembre de 2026</time></p>
 
             <p>
@@ -139,8 +140,15 @@
     </main>
 
     <footer class="footer">
-        <div class="footer-bottom">© 2026 EstrellaStudios. Todos los derechos reservados.</div>
-    </footer>
+    <div class="container footer-grid">
+        <div><a href="../index.html" class="brand"><img src="../assets/img/logo.png" height="32" alt="">EstrellaStudios</a>
+        <p class="footer-text">Creamos Harin y Suggestions Bot.</p></div>
+        <div><strong>El estudio</strong><ul><li><a href="../index.html#about">Sobre nosotros</a></li><li><a href="../estudio/privacy.html">Privacidad</a></li><li><a href="../estudio/terms.html">Términos</a></li></ul></div>
+        <div><strong>Nuestros bots</strong><ul><li><a href="../bots/harin/">Harin</a></li><li><a href="../bots/suggestions/index.html">Suggestions Bot</a></li></ul></div>
+        <div><strong>Comunidad</strong><ul><li><a href="https://discord.gg/yXWedmuSxE">Servidor de soporte ↗</a></li><li><a href="#top">Volver arriba ↑</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© 2026 EstrellaStudios. Todos los derechos reservados.</div>
+</footer>
     <script src="../assets/js/main.js"></script>
 </body>
 </html>

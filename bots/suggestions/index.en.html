@@ -11,52 +11,96 @@
 <script defer src="../../assets/js/main.js"></script>
 <script defer src="bot.js"></script>
 </head>
-<body>
-<nav class="navbar"><div class="nav-container">
-<a href="../../index.html" class="brand"><img src="../../assets/img/logo.png" alt="" height="32">EstrellaStudios</a>
-<a class="language" hreflang="es" href="index.html">Español</a>
-<button class="nav-toggle" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
-<ul class="nav-links"><li><a href="../../index.html">Home</a></li><li><a href="../">Bots</a></li><li><a href="index.en.html">Suggestions Bot</a></li><li><a href="commands.en.html">Commands</a></li></ul>
+<body id="top">
+<nav class="navbar" aria-label="Main">
+    <div class="nav-container">
+        <a href="../../index.html" class="brand"><img src="../../assets/img/logo.png" alt="" height="34">EstrellaStudios</a>
+        <ul class="nav-links" id="navigation">
+            <li><a href="../../index.html">Home</a></li>
+            <li><a href="../../bots/">Bots</a></li>
+            <li><a href="../../index.html#about">Studio</a></li>
+            <li><a href="https://discord.gg/yXWedmuSxE" target="_blank" rel="noopener">Support ↗</a></li>
+        </ul>
+        <a class="language" hreflang="es" href="index.html">Español</a>
+        <button class="nav-toggle" aria-controls="navigation" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+    </div>
+</nav>
+<nav class="product-nav" aria-label="Suggestions Bot"><div class="container">
+    <a href="index.en.html" class="active" aria-current="page">Suggestions Bot</a>
+    <a href="commands.en.html">Commands</a>
+    <a href="privacy.en.html">Privacy</a>
+    <a href="terms.en.html">Terms</a>
 </div></nav>
 <main class="container section">
 <div class="intro">
 <div><div class="identity"><img src="../../assets/img/bots/suggestions.png" width="54" height="54" alt="">Suggestions Bot</div>
 <h1>Every great change starts with an idea.</h1>
-<p>Your community. Your ideas. Your future.</p>
-<div class="actions"><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1244043863379808328&amp;scope=bot%20applications.commands">Invite bot</a> <a class="btn btn-secondary" href="commands.en.html">Commands</a></div></div>
+<p>Your community. Your ideas. Your future. Each idea gets its own vote. Turn on notifications to send the author a private message when your team decides.</p>
+<div class="actions"><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1244043863379808328&amp;scope=bot%20applications.commands">Invite bot</a> <a class="btn btn-secondary" href="commands.en.html">Commands</a></div><a class="jump" href="#published">Try voting ↓</a><p class="hint">Try /panel here. Choose For or Against to vote, then change the status to close voting. Demo settings reset on reload and have no effect on Discord.</p></div>
 <section class="preview" id="preview" style="scroll-margin-top:90px">
 <div class="identity"><img src="../../assets/img/bots/suggestions.png" width="36" height="36" alt="">Suggestions Bot <small>LOCAL DEMO</small></div>
 <div class="embed">
-<img id="thumb" src="../../assets/img/logo.png" width="44" height="44" alt="">
+<img id="thumb" src="../../assets/img/bots/harin.png" width="58" height="58" alt="">
 <strong id="header"></strong>
 <h2 id="title"></h2>
-<p>Could we start a channel to share drawings and get feedback from the community?</p>
+<p class="idea">Could we host a game night on Fridays?</p>
+<div class="ballot">
+<button id="yes">✅ For<span class="track"><span></span></span><span class="count"></span></button>
+<button id="no">❌ Against<span class="track"><span></span></span><span class="count"></span></button>
+</div>
+<p id="result" aria-live="polite"></p>
 <p id="extra"></p>
-<div class="meter"><div></div></div>
-<div id="result" aria-live="polite"></div>
 <small id="foot"></small>
 </div>
-<div class="actions"><button id="yes">▲ For</button><button id="no">▼ Against</button></div>
-<a href="#panel">Customize the demo ↓</a>
-</section></div>
-<section id="panel" class="card">
-<h2>/panel · Try a design</h2>
-<p>Switch states to edit each color. Sample votes and edits last until you reload this page.</p>
 <form id="editor">
-<div class="controls">
-<label>Status<select name="state"><option value="0">Pending</option><option value="1">Accepted</option><option value="2">Denied</option></select></label>
-<label>State color<input name="color" type="color" value="#2b2d31"></label>
-<label>Thumbnail<select name="image"><option>Server logo</option><option>Author</option><option>None</option></select></label>
-<label>Header<input name="text0" maxlength="90" value="Alex"></label>
-<label>Title<input name="text1" maxlength="90" value="Art channel"></label>
-<label>Extra message<input name="text2" maxlength="90" value=""></label>
-<label>Footer<input name="text3" maxlength="90" value="Community ideas"></label>
+<div class="row" id="panel">
+<button type="button" aria-expanded="false" aria-controls="options0">Colors</button><button type="button" aria-expanded="false" aria-controls="options1">Text</button><button type="button" aria-expanded="false" aria-controls="options2">Thumbnail · Avatar</button>
 </div>
-<div class="actions"><button type="submit" class="btn btn-primary">Save demo</button><button type="button" id="cancel">Cancel</button><button type="reset">Original design</button><a href="#preview">View preview ↑</a><output></output></div>
-</form></section>
-<section class="card"><h2>Quick start</h2>
+<div id="options0" hidden class="controls"><label>Selected status color<input name="color" type="color" value="#2b2d31"></label></div>
+<div id="options1" hidden class="controls"><label>Header<input name="text0" maxlength="160" value="📨 NEW SUGGESTION | Harin"></label>
+<label>Title<input name="text1" maxlength="160" value="What is your suggestion?"></label>
+<label>Extra message<input name="text2" maxlength="160" value="ℹ️ Even with many votes in favor, an idea may not always be feasible."></label>
+<label>Footer<input name="text3" maxlength="160" value="ID: DEMO · Suggestions Bot"></label></div>
+<div id="options2" hidden class="controls"><label>Thumbnail<select name="image"><option>Server logo</option><option selected>Author</option><option>None</option></select></label></div>
+<input type="hidden" name="state" value="0">
+<div class="row"><button type="button" data-state="0">ℹ️ Pending</button><button type="button" data-state="1">✅ Accepted</button><button type="button" data-state="2">❌ Denied</button></div>
+<div class="row"><button type="button" data-setting="0">Chat · <span></span></button><input type="hidden" name="setting0" value="1"><button type="button" data-setting="1">Threads · <span></span></button><input type="hidden" name="setting1" value="1"><button type="button" data-setting="2">Author DMs · <span></span></button><input type="hidden" name="setting2" value="1"></div>
+<div class="row"><label>Cooldown · <input name="delay" type="number" required min="0" max="86400" value="30"> s</label></div>
+<div class="row"><button type="submit">✅ Save</button><button type="reset">🟠 Reset design</button><button type="button" id="cancel">❌ Cancel</button></div>
+<output aria-live="polite"></output>
+</form></section></div>
+<section class="card published" id="published">
+    <div>
+        <h2>What a suggestion looks like in Discord</h2>
+        <p>Write an idea and try the buttons below the message. If you change your mind, the other button switches your vote.</p>
+        <label for="draft">Your suggestion</label>
+        <textarea id="draft" maxlength="1000" rows="3">test</textarea>
+        <p class="hint">The 10 starting votes are examples. Nothing is posted to Discord.</p>
+        <button class="btn btn-secondary" id="restart">Reset votes</button>
+    </div>
+    <div class="message">
+        <img class="avatar" src="../../assets/img/bots/suggestions.png" alt="" width="32" height="32">
+        <strong>Suggestions Bot</strong> <small>✓ APP</small>
+        <div class="embed">
+            <img class="author" src="../../assets/img/bots/harin.png" width="48" height="48" alt="">
+            <strong>📨 NEW SUGGESTION | Harin</strong>
+            <h3>What is your suggestion?</h3>
+            <p class="idea" id="message-text"></p>
+            <div class="ballot"><div>✅ For<span class="track"><span></span></span><span class="count"></span></div><div>❌ Against<span class="track"><span></span></span><span class="count"></span></div></div>
+            <strong id="total" aria-live="polite"></strong>
+            <p class="note">ℹ️ Even with many votes in favor, an idea may not always be feasible.</p>
+            ID: DEMO · Suggestions Bot
+        </div>
+        <div class="row">
+            <button data-vote="1">✅ Vote for</button>
+            <button data-vote="-1">❌ Vote against</button>
+        </div>
+        <div class="thread"><strong>Discuss suggestion</strong><br>There are no recent messages in this thread.</div>
+    </div>
+</section>
+<section class="card"><h2>How to post your first suggestion</h2>
 <h3>01 · /setup</h3><p>Choose channels and a language (English or Spanish). Assign moderator roles with /setup-staff.</p>
-<h3>02 · /panel</h3><p>The private panel lasts 10 minutes. Review channels, roles and language. Toggle chat mode, discussion threads and author DMs. Preview all three states live, then save, cancel or restore the original design. Settings are separate for each server.</p>
+<h3>02 · /panel</h3><p>Only you can see the panel. You have 10 minutes to make changes. Review channels, roles and language. Toggle chat mode, discussion threads and author DMs. Preview all three states live, then save, cancel or restore the original design. Settings are separate for each server.</p>
 <h3>03 · /sugerir · /suggest</h3><p>Write up to 1,000 characters in one field or send a channel message when chat mode is on. Use the buttons to change your vote without duplicating it. Bars and percentages update live. PostgreSQL keeps ideas and votes across restarts.</p>
 <h3>04 · /suggestion_accept · /suggestion_deny</h3><p>Accepting or denying an idea closes voting and logs the decision privately for staff. You can add a reason when denying an idea.</p>
 </section>
@@ -93,6 +137,14 @@
 
 </section>
 </main>
-<footer class="footer"><div class="actions"><a href="index.en.html">Suggestions Bot</a> <a href="commands.en.html">Commands</a> <a href="privacy.en.html">Privacy policy</a> <a href="terms.en.html">Terms and conditions</a> <a href="https://discord.gg/yXWedmuSxE">Support</a></div>
-<div class="footer-bottom">© 2026 EstrellaStudios · Suggestions Bot / BlommamPro</div></footer>
+<footer class="footer">
+    <div class="container footer-grid">
+        <div><a href="../../index.html" class="brand"><img src="../../assets/img/logo.png" height="32" alt="">EstrellaStudios</a>
+        <p class="footer-text">We make Harin and Suggestions Bot.</p></div>
+        <div><strong>Studio</strong><ul><li><a href="../../index.html#about">About us</a></li><li><a href="../../estudio/privacy.html">Privacy</a></li><li><a href="../../estudio/terms.html">Terms</a></li></ul></div>
+        <div><strong>Our bots</strong><ul><li><a href="../../bots/harin/">Harin</a></li><li><a href="../../bots/suggestions/index.en.html">Suggestions Bot</a></li></ul></div>
+        <div><strong>Community</strong><ul><li><a href="https://discord.gg/yXWedmuSxE">Support server ↗</a></li><li><a href="#top">Back to top ↑</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© 2026 EstrellaStudios · Suggestions Bot / BlommamPro. All rights reserved.</div>
+</footer>
 </body></html>

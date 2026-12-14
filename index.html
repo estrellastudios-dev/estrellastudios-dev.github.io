@@ -12,45 +12,42 @@
     <link rel="apple-touch-icon" href="assets/img/logo.png">
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="index.html" class="brand">
-                <img src="assets/img/logo.png" alt="EstrellaStudios" height="32">
-                <span>EstrellaStudios</span>
-            </a>
-            <button class="nav-toggle" aria-label="Abrir menú" onclick="document.body.classList.toggle('nav-open')">☰</button>
-            <ul class="nav-links">
-                <li><a href="index.html" class="active">Inicio</a></li>
-                <li><a href="bots/">Bots</a></li>
-                <li><a href="#about">Sobre nosotros</a></li>
-            </ul>
-        </div>
-    </nav>
+<body id="top">
+    <nav class="navbar" aria-label="Principal">
+    <div class="nav-container">
+        <a href="index.html" class="brand"><img src="assets/img/logo.png" alt="" height="34">EstrellaStudios</a>
+        <ul class="nav-links" id="navigation">
+            <li><a href="index.html" class="active" aria-current="page">Inicio</a></li>
+            <li><a href="bots/">Bots</a></li>
+            <li><a href="index.html#about">El estudio</a></li>
+            <li><a href="https://discord.gg/yXWedmuSxE" target="_blank" rel="noopener">Soporte ↗</a></li>
+        </ul>
+
+        <button class="nav-toggle" aria-controls="navigation" aria-label="Menú" onclick="document.body.classList.toggle('nav-open')">☰</button>
+    </div>
+</nav>
+
 
     <header class="hero-home">
         <div class="hero-content">
-            <span class="badge">🌟 EstrellaStudios</span>
-            <h1>Un pequeño estudio que crea bots para Discord</h1>
-            <p class="lead">
-                Somos un grupo pequeño de desarrolladores apasionados por Discord.
-                Diseñamos bots útiles, estables y con políticas claras.
-                Nuestros proyectos actuales son <strong>Harin</strong> y <strong>Suggestions Bot</strong>.
-            </p>
+            <span class="eyebrow">✦ &nbsp; EstrellaStudios</span>
+            <h1>Bots para tu<br> servidor de <em>Discord.</em></h1>
+            <p class="lead">Cuando el chat se llena, una buena idea puede pasar desapercibida. Con Suggestions Bot puedes abrirla a votación. Con Harin puedes organizar la actividad del servidor y moderar las conversaciones.</p>
             <div class="hero-actions">
-                <a href="bots/" class="btn btn-primary">Ver nuestros bots</a>
+                <a href="#projects" class="btn btn-primary">Explorar los bots ↓</a>
                 <a href="https://discord.gg/yXWedmuSxE" class="btn btn-secondary" target="_blank" rel="noopener">
-                    Únete a nuestro Discord
+                    Hablar con el equipo ↗
                 </a>
             </div>
         </div>
+    <div class="sky" aria-hidden="true"><div class="planet"></div><div class="ring"></div><span>✦</span><span>✦</span><span>✧</span></div>
     </header>
 
     <section id="projects" class="section">
         <div class="container">
-            <h2 class="section-title">Nuestros proyectos</h2>
+            <h2 class="section-title">Nuestros bots</h2>
             <p class="section-subtitle">
-                Cada uno de nuestros bots cuenta con sus propias políticas de privacidad y términos de uso.
+                Aquí tienes los comandos, la guía de cada bot y los datos que guarda al usarlo.
             </p>
 
             <div class="bot-grid">
@@ -59,9 +56,9 @@
                     <img src="assets/img/bots/harin.png" alt="Harin" class="bot-logo"
                          onerror="this.style.display='none'">
                     <h3>Harin</h3>
-                    <p>Bot multifuncional con economía, niveles, moderación y giveaways.</p>
+                    <p>Consulta los niveles de tu comunidad, organiza sorteos y lleva un registro de las decisiones de moderación.</p>
                     <div class="bot-links">
-                        <a href="bots/harin/" class="btn btn-small btn-primary">Más info</a>
+                        <a href="bots/harin/" class="btn btn-small btn-primary">Conocer el bot</a>
                         <a href="bots/harin/commands.html" class="btn btn-small btn-ghost">Comandos</a>
                         <a href="bots/harin/privacy.html" class="btn btn-small btn-ghost">Privacidad</a>
                     </div>
@@ -72,20 +69,15 @@
                     <img src="assets/img/bots/suggestions.png" alt="Suggestions Bot" class="bot-logo"
                          onerror="this.style.display='none'">
                     <h3>Suggestions Bot</h3>
-                    <p>Propón ideas, vota y debate en Discord. Personaliza cada servidor con /panel.</p>
+                    <p>Recoge propuestas en un canal y abre un hilo para debatir cada idea. Prueba cómo se ven los votos en la demo.</p>
                     <div class="bot-links">
-                        <a href="bots/suggestions/" class="btn btn-small btn-primary">Más info</a>
+                        <a href="bots/suggestions/" class="btn btn-small btn-primary">Conocer el bot</a>
                         <a href="bots/suggestions/commands.html" class="btn btn-small btn-ghost">Comandos</a>
                         <a href="bots/suggestions/privacy.html" class="btn btn-small btn-ghost">Privacidad</a>
                     </div>
                 </article>
 
-                <!-- Placeholder -->
-                <article class="bot-card bot-card-placeholder">
-                    <div class="placeholder-icon">+</div>
-                    <h3>Próximamente</h3>
-                    <p>Estamos trabajando en nuevos proyectos para EstrellaStudios.</p>
-                </article>
+
             </div>
         </div>
     </section>
@@ -94,15 +86,10 @@
         <div class="container">
             <h2 class="section-title">Sobre EstrellaStudios</h2>
             <p class="section-subtitle">
-                EstrellaStudios es un <strong>grupo pequeño de desarrollo</strong> formado por
-                personas que disfrutan creando herramientas para comunidades de Discord.
-                No somos una empresa grande: somos un equipo reducido que trabaja en sus
-                proyectos con dedicación, transparencia y respeto por los usuarios.
+                Somos un equipo pequeño que crea bots para comunidades de Discord. Ahora trabajamos en Harin, Suggestions Bot y nuevos proyectos que contaremos aquí cuando estén listos.
             </p>
             <p class="section-subtitle">
-                Cada bot que publicamos incluye sus propias políticas de privacidad y términos
-                de uso. Además, como estudio, tenemos nuestras <strong>políticas generales</strong>
-                que aplican a todo lo que hacemos.
+                ¿Algo no salió como esperabas? Cuéntanos en Discord qué bot usaste, qué intentabas hacer y qué pasó. Si tienes dudas sobre tus datos, cada bot tiene su propia política de privacidad y aquí puedes consultar las del estudio.
             </p>
             <div class="hero-actions" style="justify-content:flex-start;">
                 <a href="https://discord.gg/yXWedmuSxE" class="btn btn-primary" target="_blank" rel="noopener">
@@ -115,34 +102,15 @@
     </section>
 
     <footer class="footer">
-        <div class="container footer-grid">
-            <div>
-                <strong>EstrellaStudios</strong>
-                <p class="footer-text">Pequeño grupo de desarrollo de bots para Discord.</p>
-            </div>
-            <div>
-                <strong>Legal del estudio</strong>
-                <ul>
-                    <li><a href="estudio/privacy.html">Política de Privacidad</a></li>
-                    <li><a href="estudio/terms.html">Términos de Servicio</a></li>
-                </ul>
-            </div>
-            <div>
-                <strong>Nuestros bots</strong>
-                <ul>
-                    <li><a href="bots/harin/">Harin</a></li>
-                    <li><a href="bots/suggestions/">Suggestions Bot</a></li>
-                </ul>
-            </div>
-            <div>
-                <strong>Comunidad</strong>
-                <p class="footer-text">
-                    <a href="https://discord.gg/yXWedmuSxE" target="_blank" rel="noopener">Servidor de soporte</a>
-                </p>
-            </div>
-        </div>
-        <div class="footer-bottom">© 2026 EstrellaStudios. Todos los derechos reservados.</div>
-    </footer>
+    <div class="container footer-grid">
+        <div><a href="index.html" class="brand"><img src="assets/img/logo.png" height="32" alt="">EstrellaStudios</a>
+        <p class="footer-text">Creamos Harin y Suggestions Bot.</p></div>
+        <div><strong>El estudio</strong><ul><li><a href="index.html#about">Sobre nosotros</a></li><li><a href="estudio/privacy.html">Privacidad</a></li><li><a href="estudio/terms.html">Términos</a></li></ul></div>
+        <div><strong>Nuestros bots</strong><ul><li><a href="bots/harin/">Harin</a></li><li><a href="bots/suggestions/index.html">Suggestions Bot</a></li></ul></div>
+        <div><strong>Comunidad</strong><ul><li><a href="https://discord.gg/yXWedmuSxE">Servidor de soporte ↗</a></li><li><a href="#top">Volver arriba ↑</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© 2026 EstrellaStudios. Todos los derechos reservados.</div>
+</footer>
 
     <script src="assets/js/main.js"></script>
 </body>

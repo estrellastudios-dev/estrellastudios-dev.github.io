@@ -11,15 +11,30 @@
 <script defer src="../../assets/js/main.js"></script>
 <script defer src="bot.js"></script>
 </head>
-<body>
-<nav class="navbar"><div class="nav-container">
-<a href="../../index.html" class="brand"><img src="../../assets/img/logo.png" alt="" height="32">EstrellaStudios</a>
-<a class="language" hreflang="es" href="terms.html">Español</a>
-<button class="nav-toggle" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
-<ul class="nav-links"><li><a href="../../index.html">Home</a></li><li><a href="../">Bots</a></li><li><a href="index.en.html">Suggestions Bot</a></li><li><a href="commands.en.html">Commands</a></li></ul>
+<body id="top">
+<nav class="navbar" aria-label="Main">
+    <div class="nav-container">
+        <a href="../../index.html" class="brand"><img src="../../assets/img/logo.png" alt="" height="34">EstrellaStudios</a>
+        <ul class="nav-links" id="navigation">
+            <li><a href="../../index.html">Home</a></li>
+            <li><a href="../../bots/">Bots</a></li>
+            <li><a href="../../index.html#about">Studio</a></li>
+            <li><a href="https://discord.gg/yXWedmuSxE" target="_blank" rel="noopener">Support ↗</a></li>
+        </ul>
+        <a class="language" hreflang="es" href="terms.html">Español</a>
+        <button class="nav-toggle" aria-controls="navigation" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+    </div>
+</nav>
+<nav class="product-nav" aria-label="Suggestions Bot"><div class="container">
+    <a href="index.en.html">Suggestions Bot</a>
+    <a href="commands.en.html">Commands</a>
+    <a href="privacy.en.html">Privacy</a>
+    <a href="terms.en.html" class="active" aria-current="page">Terms</a>
 </div></nav>
 <main class="container section">
-<article class="card"><h1>Terms and conditions</h1>
+<header class="orbit"><div><span class="eyebrow">✦ &nbsp; Suggestions Bot</span>
+<h1>Terms and conditions</h1></div><div class="sky" aria-hidden="true"><div class="planet"></div><div class="ring"></div><span>✦</span><span>✦</span><span>✧</span></div></header>
+<article class="card">
 <p>Updated December 13, 2026 · Suggestions Bot</p><h2>1. Acceptance</h2><p>By inviting and using Suggestions Bot you accept these terms in full. If you disagree, stop using the bot and remove it from your servers.</p>
 <h2>2. Service</h2><p>Suggestions Bot manages Discord suggestions across servers. Submit up to 1,000 characters in one field or use chat mode. The bot provides persistent voting, decision commands, a blacklist and a private /panel for server settings including design. Channels, staff roles and language are server-specific.</p>
 <h2>3. Acceptable use</h2><p>Do not spam, post abusive, discriminatory or NSFW content, violate Discord terms, manipulate votes with bots or multiple accounts, or exploit the bot or database. Violations may result in blacklisting or removal of the bot from your servers.</p>
@@ -28,6 +43,14 @@
 <h2>6. Liability</h2><p>We are not responsible for loss of suggestions, votes or settings due to technical failures, accidental channel deletion or database provider issues.</p>
 <h2>7. Changes</h2><p>We may change these terms at any time. Changes take effect on publication here. Continued use means acceptance of the updated terms.</p><h2>8. Contact</h2><a href="https://discord.gg/yXWedmuSxE">Discord support</a></article>
 </main>
-<footer class="footer"><div class="actions"><a href="index.en.html">Suggestions Bot</a> <a href="commands.en.html">Commands</a> <a href="privacy.en.html">Privacy policy</a> <a href="terms.en.html">Terms and conditions</a> <a href="https://discord.gg/yXWedmuSxE">Support</a></div>
-<div class="footer-bottom">© 2026 EstrellaStudios · Suggestions Bot / BlommamPro</div></footer>
+<footer class="footer">
+    <div class="container footer-grid">
+        <div><a href="../../index.html" class="brand"><img src="../../assets/img/logo.png" height="32" alt="">EstrellaStudios</a>
+        <p class="footer-text">We make Harin and Suggestions Bot.</p></div>
+        <div><strong>Studio</strong><ul><li><a href="../../index.html#about">About us</a></li><li><a href="../../estudio/privacy.html">Privacy</a></li><li><a href="../../estudio/terms.html">Terms</a></li></ul></div>
+        <div><strong>Our bots</strong><ul><li><a href="../../bots/harin/">Harin</a></li><li><a href="../../bots/suggestions/index.en.html">Suggestions Bot</a></li></ul></div>
+        <div><strong>Community</strong><ul><li><a href="https://discord.gg/yXWedmuSxE">Support server ↗</a></li><li><a href="#top">Back to top ↑</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© 2026 EstrellaStudios · Suggestions Bot / BlommamPro. All rights reserved.</div>
+</footer>
 </body></html>

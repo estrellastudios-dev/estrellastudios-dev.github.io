@@ -9,35 +9,36 @@
     <link rel="apple-touch-icon" href="../assets/img/logo.png">
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
-<body>
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="../index.html" class="brand">
-                <img src="../assets/img/logo.png" alt="EstrellaStudios" height="32">
-                <span>EstrellaStudios</span>
-            </a>
-            <button class="nav-toggle" aria-label="Abrir menú" onclick="document.body.classList.toggle('nav-open')">☰</button>
-            <ul class="nav-links">
-                <li><a href="../index.html">Inicio</a></li>
-                <li><a href="index.html" class="active">Bots</a></li>
-                <li><a href="../index.html#about">Sobre nosotros</a></li>
-            </ul>
-        </div>
-    </nav>
+<body id="top">
+    <nav class="navbar" aria-label="Principal">
+    <div class="nav-container">
+        <a href="../index.html" class="brand"><img src="../assets/img/logo.png" alt="" height="34">EstrellaStudios</a>
+        <ul class="nav-links" id="navigation">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="../bots/" class="active" aria-current="page">Bots</a></li>
+            <li><a href="../index.html#about">El estudio</a></li>
+            <li><a href="https://discord.gg/yXWedmuSxE" target="_blank" rel="noopener">Soporte ↗</a></li>
+        </ul>
 
-    <section class="section">
-        <div class="container">
-            <h1>Nuestros Bots</h1>
+        <button class="nav-toggle" aria-controls="navigation" aria-label="Menú" onclick="document.body.classList.toggle('nav-open')">☰</button>
+    </div>
+</nav>
+
+
+    <main class="container section">
+<header class="orbit"><div>
+            <span class="eyebrow">✦ &nbsp; Catálogo</span><h1>¿Qué necesita tu servidor?</h1>
             <p class="section-subtitle">
-                Selecciona un bot para descubrir sus comandos y leer sus políticas legales.
+                Elige un bot para ver cómo funciona, consultar sus comandos y revisar sus condiciones de uso.
             </p>
-            <div class="bot-grid">
+            </div><div class="sky" aria-hidden="true"><div class="planet"></div><div class="ring"></div><span>✦</span><span>✦</span><span>✧</span></div></header>
+<div class="bot-grid">
                 <!-- Tarjeta Harin -->
                 <a href="harin/" class="bot-card">
                     <img src="../assets/img/bots/harin.png" alt="Harin" class="bot-logo"
                          onerror="this.style.display='none'">
                     <h3>Harin</h3>
-                    <p>Economía, niveles, moderación y giveaways.</p>
+                    <p>Si quieres organizar la actividad diaria, Harin reúne niveles, perfiles, sorteos y herramientas de moderación.</p><strong>Ver Harin →</strong>
                 </a>
 
                 <!-- Tarjeta Suggestions Bot -->
@@ -45,15 +46,21 @@
                     <img src="../assets/img/bots/suggestions.png" alt="Suggestions Bot" class="bot-logo"
                          onerror="this.style.display='none'">
                     <h3>Suggestions Bot</h3>
-                    <p>Propón ideas, vota y debate en Discord. Personaliza cada servidor con /panel.</p>
+                    <p>Si las propuestas se pierden entre mensajes, reúne cada idea con sus votos, comentarios y la decisión del equipo.</p><strong>Ver Suggestions Bot →</strong>
                 </a>
             </div>
-        </div>
-    </section>
+        </main>
 
     <footer class="footer">
-        <div class="footer-bottom">© 2026 EstrellaStudios</div>
-    </footer>
+    <div class="container footer-grid">
+        <div><a href="../index.html" class="brand"><img src="../assets/img/logo.png" height="32" alt="">EstrellaStudios</a>
+        <p class="footer-text">Creamos Harin y Suggestions Bot.</p></div>
+        <div><strong>El estudio</strong><ul><li><a href="../index.html#about">Sobre nosotros</a></li><li><a href="../estudio/privacy.html">Privacidad</a></li><li><a href="../estudio/terms.html">Términos</a></li></ul></div>
+        <div><strong>Nuestros bots</strong><ul><li><a href="../bots/harin/">Harin</a></li><li><a href="../bots/suggestions/index.html">Suggestions Bot</a></li></ul></div>
+        <div><strong>Comunidad</strong><ul><li><a href="https://discord.gg/yXWedmuSxE">Servidor de soporte ↗</a></li><li><a href="#top">Volver arriba ↑</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© 2026 EstrellaStudios. Todos los derechos reservados.</div>
+</footer>
     <script src="../assets/js/main.js"></script>
 </body>
 </html>
