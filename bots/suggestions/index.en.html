@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suggestions Bot — EstrellaStudios</title>
+<meta name="description" content="Suggestions Bot · Manage ideas, votes and discussions on Discord. Customize your server with /panel.">
+<link rel="icon" href="../../assets/img/bots/suggestions.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="bot.css">
+<script defer src="../../assets/js/main.js"></script>
+<script defer src="bot.js"></script>
+</head>
+<body>
+<nav class="navbar"><div class="nav-container">
+<a href="../../index.html" class="brand"><img src="../../assets/img/logo.png" alt="" height="32">EstrellaStudios</a>
+<a class="language" hreflang="es" href="index.html">Español</a>
+<button class="nav-toggle" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<ul class="nav-links"><li><a href="../../index.html">Home</a></li><li><a href="../">Bots</a></li><li><a href="index.en.html">Suggestions Bot</a></li><li><a href="commands.en.html">Commands</a></li></ul>
+</div></nav>
+<main class="container section">
+<div class="intro">
+<div><div class="identity"><img src="../../assets/img/bots/suggestions.png" width="54" height="54" alt="">Suggestions Bot</div>
+<h1>Every great change starts with an idea.</h1>
+<p>Your community. Your ideas. Your future.</p>
+<div class="actions"><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1244043863379808328&amp;scope=bot%20applications.commands">Invite bot</a> <a class="btn btn-secondary" href="commands.en.html">Commands</a></div></div>
+<section class="preview" id="preview" style="scroll-margin-top:90px">
+<div class="identity"><img src="../../assets/img/bots/suggestions.png" width="36" height="36" alt="">Suggestions Bot <small>LOCAL DEMO</small></div>
+<div class="embed">
+<img id="thumb" src="../../assets/img/logo.png" width="44" height="44" alt="">
+<strong id="header"></strong>
+<h2 id="title"></h2>
+<p>Could we start a channel to share drawings and get feedback from the community?</p>
+<p id="extra"></p>
+<div class="meter"><div></div></div>
+<div id="result" aria-live="polite"></div>
+<small id="foot"></small>
+</div>
+<div class="actions"><button id="yes">▲ For</button><button id="no">▼ Against</button></div>
+<a href="#panel">Customize the demo ↓</a>
+</section></div>
+<section id="panel" class="card">
+<h2>/panel · Try a design</h2>
+<p>Switch states to edit each color. Sample votes and edits last until you reload this page.</p>
+<form id="editor">
+<div class="controls">
+<label>Status<select name="state"><option value="0">Pending</option><option value="1">Accepted</option><option value="2">Denied</option></select></label>
+<label>State color<input name="color" type="color" value="#2b2d31"></label>
+<label>Thumbnail<select name="image"><option>Server logo</option><option>Author</option><option>None</option></select></label>
+<label>Header<input name="text0" maxlength="90" value="Alex"></label>
+<label>Title<input name="text1" maxlength="90" value="Art channel"></label>
+<label>Extra message<input name="text2" maxlength="90" value=""></label>
+<label>Footer<input name="text3" maxlength="90" value="Community ideas"></label>
+</div>
+<div class="actions"><button type="submit" class="btn btn-primary">Save demo</button><button type="button" id="cancel">Cancel</button><button type="reset">Original design</button><a href="#preview">View preview ↑</a><output></output></div>
+</form></section>
+<section class="card"><h2>Quick start</h2>
+<h3>01 · /setup</h3><p>Choose channels and a language (English or Spanish). Assign moderator roles with /setup-staff.</p>
+<h3>02 · /panel</h3><p>The private panel lasts 10 minutes. Review channels, roles and language. Toggle chat mode, discussion threads and author DMs. Preview all three states live, then save, cancel or restore the original design. Settings are separate for each server.</p>
+<h3>03 · /sugerir · /suggest</h3><p>Write up to 1,000 characters in one field or send a channel message when chat mode is on. Use the buttons to change your vote without duplicating it. Bars and percentages update live. PostgreSQL keeps ideas and votes across restarts.</p>
+<h3>04 · /suggestion_accept · /suggestion_deny</h3><p>Accepting or denying an idea closes voting and logs the decision privately for staff. You can add a reason when denying an idea.</p>
+</section>
+<section class="card"><h2>Frequently asked questions</h2>
+<details><summary>How do I limit spam?</summary><p>Set a cooldown of 0 to 86,400 seconds in /panel. The bot removes messages sent during that interval and shows a warning for 5 seconds with a relative Discord timestamp. Use /suggestion_blacklist_add to block users.</p></details>
+<details><summary>Do I need to vote to preview a design?</summary><p>Viewing settings and previewing designs is free. Some customization options require a DiscoListing vote.</p></details>
+<details><summary>What does /reset-setup keep?</summary><p>Suggestions and the blacklist are kept. Use /panel to restore just the design.</p></details>
+</section>
+<section class="card"><h2>Support and directories</h2>
+<div class="actions"><a href="https://discord.gg/yXWedmuSxE">Discord</a><a href="https://discolisting.com/bot/suggestions-bot/vote">DiscoListing</a><a href="https://top.gg/bot/1244043863379808328">Top.gg</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 20px; align-items: center;">
+
+                <!-- Widget 1: DiscoListing (Iframe) -->
+                <div style="flex: 1 1 280px; min-width:0; max-width: 420px; width: 100%;">
+                    <iframe
+                        src="https://discolisting.com/embed/bot/suggestions-bot?template=spotlight&theme=dark&accent=7c6cf2&corners=round&font=system&background=gradient&bgStart=190c48&bgEnd=000000&textColor=f4f3fa&angle=135&backgroundOpacity=100&show=admvtb&buttons=join%2Cvote%2Cview&primary=vote"
+                        width="100%"
+                        height="296"
+                        frameborder="0"
+                        style="border: none; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.25); background: transparent;"
+                        title="Suggestions Bot · DiscoListing"
+                        loading="lazy">
+                    </iframe>
+                </div>
+
+                <!-- Widget 2: Top.gg (Imagen) -->
+                <div style="flex: 1 1 280px; min-width:0; display: flex; justify-content: center;">
+                    <a href="https://top.gg/bot/1244043863379808328" target="_blank" rel="noopener" style="transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+                        <img src="https://top.gg/api/widget/1244043863379808328.svg" alt="Suggestions Bot · Top.gg" style="max-width: 100%; height: auto; border-radius: 8px;">
+                    </a>
+                </div>
+
+            </div>
+
+</section>
+</main>
+<footer class="footer"><div class="actions"><a href="index.en.html">Suggestions Bot</a> <a href="commands.en.html">Commands</a> <a href="privacy.en.html">Privacy policy</a> <a href="terms.en.html">Terms and conditions</a> <a href="https://discord.gg/yXWedmuSxE">Support</a></div>
+<div class="footer-bottom">© 2026 EstrellaStudios · Suggestions Bot / BlommamPro</div></footer>
+</body></html>

@@ -1,224 +1,44 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Comandos — Suggestions Bot — EstrellaStudios</title>
-    <meta name="description" content="Lista completa de comandos del bot de sugerencias de EstrellaStudios.">
-    <link rel="icon" href="../../assets/img/logo.png" type="image/png">
-    <link rel="apple-touch-icon" href="../../assets/img/logo.png">
-    <link rel="stylesheet" href="../../assets/css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comandos — Suggestions Bot · EstrellaStudios</title>
+<meta name="description" content="Comandos · Gestiona ideas, votaciones y debates en Discord. Personaliza tu servidor con /panel.">
+<link rel="icon" href="../../assets/img/bots/suggestions.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="bot.css">
+<script defer src="../../assets/js/main.js"></script>
+<script defer src="bot.js"></script>
 </head>
 <body>
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="../../index.html" class="brand">
-                <img src="../../assets/img/logo.png" alt="EstrellaStudios" height="32">
-                <span>EstrellaStudios</span>
-            </a>
-            <button class="nav-toggle" aria-label="Abrir menú" onclick="document.body.classList.toggle('nav-open')">☰</button>
-            <ul class="nav-links">
-                <li><a href="../../index.html">Inicio</a></li>
-                <li><a href="../">Bots</a></li>
-                <li><a href="index.html">Suggestions</a></li>
-                <li><a href="commands.html" class="active">Comandos</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <header class="hero-bot">
-        <div class="bot-header">
-            <img src="../../assets/img/bots/suggestions.png" alt="Suggestions Bot" class="bot-avatar"
-                 onerror="this.style.display='none'">
-            <div>
-                <h1>Comandos de Suggestions Bot</h1>
-                <p class="tagline">Todos los comandos son slash commands (<code>/comando</code>)</p>
-            </div>
-        </div>
-        <a href="https://discord.com/oauth2/authorize?client_id=1244043863379808328&scope=bot%20applications.commands"
-           class="btn btn-primary" target="_blank" rel="noopener">
-            Invitar al bot
-        </a>
-    </header>
-
-    <main class="container section">
-        <div class="search-wrap">
-            <input type="text" id="cmd-search" class="search-input" placeholder="🔍 Buscar comando... (ej. sugerir, setup, chat)">
-        </div>
-
-        <div class="filters" id="filters">
-            <button class="filter-btn active" data-cat="all">Todos</button>
-            <button class="filter-btn" data-cat="users">👤 Usuarios</button>
-            <button class="filter-btn" data-cat="admin">🛡️ Administración</button>
-            <button class="filter-btn" data-cat="management">🛠️ Gestión</button>
-            <button class="filter-btn" data-cat="owner">🔒 Dueño</button>
-        </div>
-
-        <p id="no-results" class="no-results" style="display:none;">No se encontraron comandos con ese criterio.</p>
-
-        <!-- COMANDOS DE USUARIO -->
-        <section class="cmd-category" data-cat="users">
-            <h2 class="cmd-title">👤 Comandos de Usuario (Públicos)</h2>
-            <p class="section-subtitle" style="margin-top:-10px; margin-bottom:16px; font-size:0.9rem;">Cualquier usuario puede usarlos.</p>
-            <div class="cmd-grid">
-                <div class="cmd-card" data-name="sugerir suggest">
-                    <code class="cmd-name">/sugerir</code>
-                    <p>Abre un formulario (modal) para que el usuario escriba su sugerencia. El bot la publica en el canal configurado con los botones de votación y crea un hilo de debate.</p>
-                </div>
-                <div class="cmd-card" data-name="help">
-                    <code class="cmd-name">/help</code>
-                    <p>Muestra un menú con todos los comandos disponibles y un botón con el enlace a las Políticas de Privacidad.</p>
-                </div>
-                <div class="cmd-card" data-name="ping">
-                    <code class="cmd-name">/ping</code>
-                    <p>Muestra la latencia del bot (conexión con Discord) y de la base de datos (PostgreSQL).</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- COMANDOS DE ADMINISTRACIÓN -->
-        <section class="cmd-category" data-cat="admin">
-            <h2 class="cmd-title">🛡️ Comandos de Administrador</h2>
-            <p class="section-subtitle" style="margin-top:-10px; margin-bottom:16px; font-size:0.9rem;">Requieren permiso de Administrador en el servidor.</p>
-            <div class="cmd-grid">
-                <div class="cmd-card" data-name="setup">
-                    <div style="display:flex; justify-content:space-between; align-items:start;">
-                        <code class="cmd-name">/setup</code>
-                        <span style="font-size:0.75rem; color:var(--color-muted); border:1px solid var(--color-border); padding:2px 6px; border-radius:4px;">Sin voto</span>
-                    </div>
-                    <p>Configura el canal de sugerencias, el idioma (es/en) y el canal de logs privado para el staff.</p>
-                </div>
-                <div class="cmd-card" data-name="config">
-                    <div style="display:flex; justify-content:space-between; align-items:start;">
-                        <code class="cmd-name">/config</code>
-                        <span style="font-size:0.75rem; color:var(--color-muted); border:1px solid var(--color-border); padding:2px 6px; border-radius:4px;">Sin voto</span>
-                    </div>
-                    <p>Muestra un resumen de la configuración actual del servidor (canal, idioma, logs, roles de staff, color, mensaje extra y modo chat).</p>
-                </div>
-                <div class="cmd-card" data-name="setup-staff">
-                    <div style="display:flex; justify-content:space-between; align-items:start;">
-                        <code class="cmd-name">/setup-staff</code>
-                        <span style="font-size:0.75rem; color:var(--color-accent); border:1px solid rgba(245,185,66,.3); padding:2px 6px; border-radius:4px; background:rgba(245,185,66,.1);">Requiere voto</span>
-                    </div>
-                    <p>Añade o quita roles de Discord que podrán gestionar las sugerencias (además de los Admins).</p>
-                </div>
-                <div class="cmd-card" data-name="custom-embed">
-                    <div style="display:flex; justify-content:space-between; align-items:start;">
-                        <code class="cmd-name">/custom-embed</code>
-                        <span style="font-size:0.75rem; color:var(--color-accent); border:1px solid rgba(245,185,66,.3); padding:2px 6px; border-radius:4px; background:rgba(245,185,66,.1);">Requiere voto</span>
-                    </div>
-                    <p>Personaliza el diseño de las sugerencias. Permite cambiar el color (en HEX) y añadir un mensaje sutil extra al pie del embed.</p>
-                </div>
-                <div class="cmd-card" data-name="toggle-chat">
-                    <div style="display:flex; justify-content:space-between; align-items:start;">
-                        <code class="cmd-name">/toggle-chat</code>
-                        <span style="font-size:0.75rem; color:var(--color-accent); border:1px solid rgba(245,185,66,.3); padding:2px 6px; border-radius:4px; background:rgba(245,185,66,.1);">Requiere voto</span>
-                    </div>
-                    <p>Activa o desactiva el modo chat. Si está activo, los usuarios pueden escribir directamente en el canal para sugerir sin usar el comando.</p>
-                </div>
-                <div class="cmd-card" data-name="blacklist-list">
-                    <div style="display:flex; justify-content:space-between; align-items:start;">
-                        <code class="cmd-name">/blacklist-list</code>
-                        <span style="font-size:0.75rem; color:var(--color-muted); border:1px solid var(--color-border); padding:2px 6px; border-radius:4px;">Sin voto</span>
-                    </div>
-                    <p>Muestra una lista paginada de todos los usuarios en la lista negra del servidor, con la razón y la fecha de bloqueo.</p>
-                </div>
-                <div class="cmd-card" data-name="reset-setup">
-                    <div style="display:flex; justify-content:space-between; align-items:start;">
-                        <code class="cmd-name">/reset-setup</code>
-                        <span style="font-size:0.75rem; color:var(--color-accent); border:1px solid rgba(245,185,66,.3); padding:2px 6px; border-radius:4px; background:rgba(245,185,66,.1);">Requiere voto</span>
-                    </div>
-                    <p>Borra toda la configuración del servidor (canal, idioma, logs, staff y personalización). No borra las sugerencias ni la lista negra.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- COMANDOS DE GESTIÓN -->
-        <section class="cmd-category" data-cat="management">
-            <h2 class="cmd-title">🛠️ Comandos de Gestión</h2>
-            <p class="section-subtitle" style="margin-top:-10px; margin-bottom:16px; font-size:0.9rem;">Pueden usarlos los Administradores y los roles añadidos con /setup-staff.</p>
-            <div class="cmd-grid">
-                <div class="cmd-card" data-name="suggestion_accept">
-                    <code class="cmd-name">/suggestion_accept</code>
-                    <p>Acepta una sugerencia usando su ID. El embed cambia a verde, dice "ACEPTADA" y se eliminan los botones de votación.</p>
-                </div>
-                <div class="cmd-card" data-name="suggestion_deny">
-                    <code class="cmd-name">/suggestion_deny</code>
-                    <p>Deniega una sugerencia usando su ID. El embed cambia a rojo, dice "DENEGADA", se eliminan los botones y se puede añadir una razón.</p>
-                </div>
-                <div class="cmd-card" data-name="suggestion_blacklist_add">
-                    <code class="cmd-name">/suggestion_blacklist_add</code>
-                    <p>Añade a un usuario a la lista negra del servidor para que no pueda publicar sugerencias.</p>
-                </div>
-                <div class="cmd-card" data-name="suggestion_blacklist_remove">
-                    <code class="cmd-name">/suggestion_blacklist_remove</code>
-                    <p>Remueve a un usuario de la lista negra del servidor.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- COMANDOS DE DUEÑO -->
-        <section class="cmd-category" data-cat="owner">
-            <h2 class="cmd-title">🔒 Comandos de Dueño del Bot</h2>
-            <p class="section-subtitle" style="margin-top:-10px; margin-bottom:16px; font-size:0.9rem;">Ocultos para todos los demás usuarios. Solo el dueño puede verlos y usarlos.</p>
-            <div class="cmd-grid">
-                <div class="cmd-card" data-name="stats">
-                    <code class="cmd-name">/stats</code>
-                    <p>Muestra estadísticas internas del bot: número de servidores, usuarios, canales y tiempo activo.</p>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="footer">
-        <div class="footer-bottom">© 2026 EstrellaStudios</div>
-    </footer>
-    <script src="../../assets/js/main.js"></script>
-    <script>
-        (function() {
-            const searchInput = document.getElementById('cmd-search');
-            const filterBtns = document.querySelectorAll('.filter-btn');
-            const categories = document.querySelectorAll('.cmd-category');
-            const noResults = document.getElementById('no-results');
-            let activeCat = 'all';
-
-            function updateVisibility() {
-                const q = searchInput.value.toLowerCase().trim();
-                let totalVisible = 0;
-
-                categories.forEach(cat => {
-                    const catId = cat.dataset.cat;
-                    const catMatch = (activeCat === 'all' || activeCat === catId);
-                    let catVisible = 0;
-
-                    cat.querySelectorAll('.cmd-card').forEach(card => {
-                        const name = card.dataset.name.toLowerCase();
-                        const text = card.textContent.toLowerCase();
-                        const match = (q === '' || name.includes(q) || text.includes(q));
-                        const show = catMatch && match;
-                        card.style.display = show ? '' : 'none';
-                        if (show) { catVisible++; totalVisible++; }
-                    });
-
-                    cat.style.display = catVisible > 0 ? '' : 'none';
-                });
-
-                noResults.style.display = totalVisible === 0 ? 'block' : 'none';
-            }
-
-            searchInput.addEventListener('input', updateVisibility);
-
-            filterBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    filterBtns.forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-                    activeCat = btn.dataset.cat;
-                    updateVisibility();
-                });
-            });
-
-            updateVisibility();
-        })();
-    </script>
-</body>
-</html>
+<nav class="navbar"><div class="nav-container">
+<a href="../../index.html" class="brand"><img src="../../assets/img/logo.png" alt="" height="32">EstrellaStudios</a>
+<a class="language" hreflang="en" href="commands.en.html">English</a>
+<button class="nav-toggle" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<ul class="nav-links"><li><a href="../../index.html">Inicio</a></li><li><a href="../">Bots</a></li><li><a href="index.html">Suggestions Bot</a></li><li><a href="commands.html">Comandos</a></li></ul>
+</div></nav>
+<main class="container section">
+<div class="actions"><h1>Comandos · Suggestions Bot</h1><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1244043863379808328&amp;scope=bot%20applications.commands">Invitar al bot</a></div>
+<div class="search-wrap"><input type="search" class="search-input" id="cmd-search" aria-label="Buscar" placeholder="Buscar comandos…"></div>
+<div class="filters"><button class="filter-btn active" data-group="0">Todos</button><button class="filter-btn" data-group="1">Comunidad</button><button class="filter-btn" data-group="2">Configuración</button><button class="filter-btn" data-group="3">Moderación</button></div>
+<p hidden id="empty">No se encontraron comandos.</p>
+<section class="cmd-category"><h2 class="cmd-title">Comunidad</h2>
+<div class="cmd-grid"><div class="cmd-card"><code class="cmd-name">/sugerir /suggest</code><p>Envía una idea de hasta 1000 caracteres en un solo campo.</p></div>
+<div class="cmd-card"><code class="cmd-name">/help</code><p>Consulta la ayuda del bot.</p></div>
+<div class="cmd-card"><code class="cmd-name">/ping</code><p>Consulta la latencia.</p></div></div></section>
+<section class="cmd-category"><h2 class="cmd-title">Configuración</h2>
+<div class="cmd-grid"><div class="cmd-card"><code class="cmd-name">/setup</code><p>Elige los canales y el idioma del servidor.</p></div>
+<div class="cmd-card"><code class="cmd-name">/panel</code><p>Personaliza el diseño, el modo chat, los hilos, los avisos privados y el tiempo de espera.</p></div>
+<div class="cmd-card"><code class="cmd-name">/setup-staff</code><p>Gestiona los roles de moderación.</p></div>
+<div class="cmd-card"><code class="cmd-name">/reset-setup</code><p>Restablece la configuración sin borrar sugerencias ni la lista negra.</p></div></div></section>
+<section class="cmd-category"><h2 class="cmd-title">Moderación</h2>
+<div class="cmd-grid"><div class="cmd-card"><code class="cmd-name">/suggestion_accept</code><p>Acepta una idea y cierra la votación.</p></div>
+<div class="cmd-card"><code class="cmd-name">/suggestion_deny</code><p>Deniega una idea y cierra la votación. Puedes indicar un motivo.</p></div>
+<div class="cmd-card"><code class="cmd-name">/suggestion_blacklist_add</code><p>Bloquea a un usuario para que no envíe sugerencias.</p></div>
+<div class="cmd-card"><code class="cmd-name">/suggestion_blacklist_remove</code><p>Permite que un usuario vuelva a sugerir.</p></div>
+<div class="cmd-card"><code class="cmd-name">/blacklist-list</code><p>Consulta la lista de usuarios bloqueados.</p></div></div></section>
+</main>
+<footer class="footer"><div class="actions"><a href="index.html">Suggestions Bot</a> <a href="commands.html">Comandos</a> <a href="privacy.html">Política de privacidad</a> <a href="terms.html">Términos y condiciones</a> <a href="https://discord.gg/yXWedmuSxE">Soporte</a></div>
+<div class="footer-bottom">© 2026 EstrellaStudios · Suggestions Bot / BlommamPro</div></footer>
+</body></html>

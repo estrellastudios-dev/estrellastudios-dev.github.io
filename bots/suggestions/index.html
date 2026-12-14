@@ -1,137 +1,98 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Suggestions Bot — EstrellaStudios</title>
-    <meta name="description" content="Suggestions Bot es un bot de Discord multi-servidor y bilingüe para gestionar ideas con votaciones persistentes, hilos de debate y logs privados. Desarrollado por EstrellaStudios.">
-    <link rel="icon" href="../../assets/img/logo.png" type="image/png">
-    <link rel="apple-touch-icon" href="../../assets/img/logo.png">
-    <link rel="stylesheet" href="../../assets/css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suggestions Bot — EstrellaStudios</title>
+<meta name="description" content="Suggestions Bot · Gestiona ideas, votaciones y debates en Discord. Personaliza tu servidor con /panel.">
+<link rel="icon" href="../../assets/img/bots/suggestions.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="bot.css">
+<script defer src="../../assets/js/main.js"></script>
+<script defer src="bot.js"></script>
 </head>
 <body>
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="../../index.html" class="brand">
-                <img src="../../assets/img/logo.png" alt="EstrellaStudios" height="32">
-                <span>EstrellaStudios</span>
-            </a>
-            <button class="nav-toggle" aria-label="Abrir menú" onclick="document.body.classList.toggle('nav-open')">☰</button>
-            <ul class="nav-links">
-                <li><a href="../../index.html">Inicio</a></li>
-                <li><a href="../">Bots</a></li>
-                <li><a href="index.html" class="active">Suggestions</a></li>
-                <li><a href="commands.html">Comandos</a></li>
-            </ul>
-        </div>
-    </nav>
+<nav class="navbar"><div class="nav-container">
+<a href="../../index.html" class="brand"><img src="../../assets/img/logo.png" alt="" height="32">EstrellaStudios</a>
+<a class="language" hreflang="en" href="index.en.html">English</a>
+<button class="nav-toggle" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<ul class="nav-links"><li><a href="../../index.html">Inicio</a></li><li><a href="../">Bots</a></li><li><a href="index.html">Suggestions Bot</a></li><li><a href="commands.html">Comandos</a></li></ul>
+</div></nav>
+<main class="container section">
+<div class="intro">
+<div><div class="identity"><img src="../../assets/img/bots/suggestions.png" width="54" height="54" alt="">Suggestions Bot</div>
+<h1>Cada gran cambio comienza con una idea.</h1>
+<p>Tu comunidad propone, participa y mejora.</p>
+<div class="actions"><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1244043863379808328&amp;scope=bot%20applications.commands">Invitar al bot</a> <a class="btn btn-secondary" href="commands.html">Comandos</a></div></div>
+<section class="preview" id="preview" style="scroll-margin-top:90px">
+<div class="identity"><img src="../../assets/img/bots/suggestions.png" width="36" height="36" alt="">Suggestions Bot <small>DEMO LOCAL</small></div>
+<div class="embed">
+<img id="thumb" src="../../assets/img/logo.png" width="44" height="44" alt="">
+<strong id="header"></strong>
+<h2 id="title"></h2>
+<p>¿Creamos un canal para compartir dibujos y recibir consejos de la comunidad?</p>
+<p id="extra"></p>
+<div class="meter"><div></div></div>
+<div id="result" aria-live="polite"></div>
+<small id="foot"></small>
+</div>
+<div class="actions"><button id="yes">▲ A favor</button><button id="no">▼ En contra</button></div>
+<a href="#panel">Personalizar la demo ↓</a>
+</section></div>
+<section id="panel" class="card">
+<h2>/panel · Prueba el diseño</h2>
+<p>Cambia de estado para editar su color. Los votos de ejemplo y los cambios solo duran hasta que recargues la página.</p>
+<form id="editor">
+<div class="controls">
+<label>Estado<select name="state"><option value="0">Pendiente</option><option value="1">Aceptada</option><option value="2">Denegada</option></select></label>
+<label>Color del estado<input name="color" type="color" value="#2b2d31"></label>
+<label>Miniatura<select name="image"><option>Logo del servidor</option><option>Autor</option><option>Sin imagen</option></select></label>
+<label>Encabezado<input name="text0" maxlength="90" value="Alex"></label>
+<label>Título<input name="text1" maxlength="90" value="Canal de arte"></label>
+<label>Mensaje adicional<input name="text2" maxlength="90" value=""></label>
+<label>Pie de página<input name="text3" maxlength="90" value="Ideas de la comunidad"></label>
+</div>
+<div class="actions"><button type="submit" class="btn btn-primary">Guardar demo</button><button type="button" id="cancel">Cancelar</button><button type="reset">Diseño original</button><a href="#preview">Ver resultado ↑</a><output></output></div>
+</form></section>
+<section class="card"><h2>Guía rápida</h2>
+<h3>01 · /setup</h3><p>Elige los canales y el idioma (español o inglés). Usa /setup-staff para asignar los roles de moderación.</p>
+<h3>02 · /panel</h3><p>El panel privado dura 10 minutos. Consulta canales, roles e idioma. Activa o desactiva el modo chat, los hilos de debate y los avisos privados al autor. Previsualiza los tres estados en tiempo real y guarda, cancela o restaura el diseño original. Cada servidor tiene sus propios ajustes.</p>
+<h3>03 · /sugerir · /suggest</h3><p>Escribe hasta 1000 caracteres en un único campo o envía un mensaje al canal si el modo chat está activo. Los botones permiten cambiar de voto sin duplicarlo. Las barras y los porcentajes se actualizan al instante. PostgreSQL conserva las sugerencias y los votos tras un reinicio.</p>
+<h3>04 · /suggestion_accept · /suggestion_deny</h3><p>Al aceptar o denegar una idea se cierra la votación y se registra la decisión en privado para el equipo. Puedes incluir un motivo al denegarla.</p>
+</section>
+<section class="card"><h2>Preguntas frecuentes</h2>
+<details><summary>¿Cómo limito el spam?</summary><p>En /panel elige entre 0 y 86 400 segundos de espera. El bot borra los mensajes enviados durante ese intervalo y muestra durante 5 segundos un aviso con el tiempo restante de Discord. Para bloquear usuarios, usa /suggestion_blacklist_add.</p></details>
+<details><summary>¿Necesito votar para ver el diseño?</summary><p>Consultar los ajustes y previsualizar diseños es gratis. Algunas opciones de personalización requieren votar en DiscoListing.</p></details>
+<details><summary>¿Qué conserva /reset-setup?</summary><p>Se conservan las sugerencias y la lista negra. Para restablecer solo el diseño usa /panel.</p></details>
+</section>
+<section class="card"><h2>Soporte y directorios</h2>
+<div class="actions"><a href="https://discord.gg/yXWedmuSxE">Discord</a><a href="https://discolisting.com/bot/suggestions-bot/vote">DiscoListing</a><a href="https://top.gg/bot/1244043863379808328">Top.gg</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 20px; align-items: center;">
 
-    <header class="hero-bot">
-        <div class="bot-header">
-            <img src="../../assets/img/bots/suggestions.png" alt="Suggestions Bot" class="bot-avatar"
-                 onerror="this.style.display='none'">
-            <div>
-                <h1>Suggestions Bot</h1>
-                <p class="tagline">Gestor de ideas multi-servidor y bilingüe por EstrellaStudios</p>
-            </div>
-        </div>
-        <a href="https://discord.com/oauth2/authorize?client_id=1244043863379808328&scope=bot%20applications.commands"
-           class="btn btn-primary" target="_blank" rel="noopener">
-            Invitar al bot
-        </a>
-    </header>
-
-    <main class="container section">
-        <section class="card">
-            <h2>Mejora la comunicación en tu servidor</h2>
-            <p>Este bot está diseñado para permitir que tus usuarios propongan ideas y que la comunidad entera participe votando, mientras el staff mantiene el control total de las decisiones.</p>
-            <a href="commands.html" class="btn btn-primary" style="margin-top:12px;">
-                Ver todos los comandos
-            </a>
-        </section>
-
-        <section class="card">
-            <h2>¿Cómo funciona?</h2>
-            
-            <div style="margin-top: 20px;">
-                <h3>1. Envía una idea</h3>
-                <p>Cualquier usuario puede usar el comando <code>/sugerir</code> o escribir en el canal si el modo chat está activo.</p>
-                
-                <h3>2. La comunidad vota</h3>
-                <p>La sugerencia se publica en un canal con botones para <strong>Votar a Favor ✅</strong> o <strong>Votar en Contra ❌</strong>. Los resultados y porcentajes se actualizan en tiempo real. Además, se crea un <strong>hilo automático</strong> para debatir la idea.</p>
-                
-                <h3>3. El staff decide</h3>
-                <p>Los administradores revisan la propuesta y pueden usar comandos para <strong>Aceptarla</strong> (el mensaje se vuelve verde) o <strong>Rechazarla</strong> (se vuelve rojo), cerrando la votación automáticamente. El autor recibe un <strong>Mensaje Directo (DM)</strong> con el resultado.</p>
-            </div>
-        </section>
-
-        <section class="card">
-            <h2>Características destacadas</h2>
-            <ul class="features">
-                <li><strong>Hilos de Debate Automáticos</strong>: Cada sugerencia crea un hilo para que la comunidad debata sin llenar el canal principal.</li>
-                <li><strong>Logs Privados para el Staff</strong>: Las decisiones de aceptar o denegar se registran en un canal privado solo visible para el staff.</li>
-                <li><strong>Notificaciones por DM</strong>: El autor de la sugerencia recibe un Mensaje Directo con el resultado y un enlace a su sugerencia original.</li>
-                <li><strong>Diseño elegante</strong>: Las sugerencias se muestran en embeds limpios con barras de progreso visuales.</li>
-                <li><strong>Persistencia total</strong>: Los votos se guardan en una base de datos PostgreSQL. Si el bot se reinicia, ¡nadie pierde su voto!</li>
-                <li><strong>Anti-Doble Voto</strong>: Cada usuario solo puede votar una vez. Si cambia de opinión, el bot actualiza su voto automáticamente.</li>
-                <li><strong>Control de Spam</strong>: Incluye un sistema de <strong>Lista Negra</strong> para bloquear a usuarios problemáticos.</li>
-                <li><strong>Bilingüe</strong>: El bot se adapta al idioma del servidor (Español o Inglés).</li>
-                <li><strong>Roles de Staff Personalizados</strong>: Añade roles específicos para gestionar sugerencias con <code>/setup-staff</code>.</li>
-                <li><strong>Modo Chat</strong>: Los usuarios también pueden escribir directamente en el canal para sugerir (actívalo con <code>/toggle-chat</code>).</li>
-                <li><strong>Personalización del Embed</strong>: Cambia el color y añade un mensaje extra con <code>/custom-embed</code>.</li>
-                <li><strong>Sistema Anti-Crash</strong>: Cualquier error inesperado es capturado y enviado a un canal privado.</li>
-            </ul>
-        </section>
-
-        <section class="card">
-            <h2>Apoya al bot</h2>
-            <p>Ayúdanos a crecer votando por Suggestions Bot en nuestros directorios oficiales:</p>
-            
-            <!-- CONTENEDOR DE WIDGETS (DISCOLISTING Y TOP.GG) -->
-            <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 20px; align-items: center;">
-                
                 <!-- Widget 1: DiscoListing (Iframe) -->
-                <div style="flex: 1 1 300px; max-width: 420px; width: 100%;">
-                    <iframe 
-                        src="https://discolisting.com/embed/bot/suggestions-bot?template=spotlight&theme=dark&accent=7c6cf2&corners=round&font=system&background=gradient&bgStart=190c48&bgEnd=000000&textColor=f4f3fa&angle=135&backgroundOpacity=100&show=admvtb&buttons=join%2Cvote%2Cview&primary=vote" 
-                        width="100%" 
-                        height="296" 
-                        frameborder="0" 
+                <div style="flex: 1 1 280px; min-width:0; max-width: 420px; width: 100%;">
+                    <iframe
+                        src="https://discolisting.com/embed/bot/suggestions-bot?template=spotlight&theme=dark&accent=7c6cf2&corners=round&font=system&background=gradient&bgStart=190c48&bgEnd=000000&textColor=f4f3fa&angle=135&backgroundOpacity=100&show=admvtb&buttons=join%2Cvote%2Cview&primary=vote"
+                        width="100%"
+                        height="296"
+                        frameborder="0"
                         style="border: none; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.25); background: transparent;"
-                        title="Suggestions Bot en DiscoListing"
+                        title="Suggestions Bot · DiscoListing"
                         loading="lazy">
                     </iframe>
                 </div>
 
                 <!-- Widget 2: Top.gg (Imagen) -->
-                <div style="flex: 1 1 300px; display: flex; justify-content: center;">
+                <div style="flex: 1 1 280px; min-width:0; display: flex; justify-content: center;">
                     <a href="https://top.gg/bot/1244043863379808328" target="_blank" rel="noopener" style="transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
-                        <img src="https://top.gg/api/widget/1244043863379808328.svg" alt="Suggestions Bot en Top.gg" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        <img src="https://top.gg/api/widget/1244043863379808328.svg" alt="Suggestions Bot · Top.gg" style="max-width: 100%; height: auto; border-radius: 8px;">
                     </a>
                 </div>
 
             </div>
-        </section>
 
-        <section class="card">
-            <h2>Documentación legal</h2>
-            <p>Conoce las políticas de Suggestions Bot y las condiciones de uso:</p>
-            <div class="links">
-                <a href="privacy.html" class="link-card">
-                    <strong>Política de Privacidad</strong>
-                    <span>Descubre qué datos guardamos y cómo funciona el sistema multi-servidor.</span>
-                </a>
-                <a href="terms.html" class="link-card">
-                    <strong>Términos y Condiciones</strong>
-                    <span>Consulta las reglas y condiciones de uso del bot.</span>
-                </a>
-            </div>
-        </section>
-    </main>
-
-    <footer class="footer">
-        <div class="footer-bottom">© 2026 EstrellaStudios</div>
-    </footer>
-    <script src="../../assets/js/main.js"></script>
-</body>
-</html>
+</section>
+</main>
+<footer class="footer"><div class="actions"><a href="index.html">Suggestions Bot</a> <a href="commands.html">Comandos</a> <a href="privacy.html">Política de privacidad</a> <a href="terms.html">Términos y condiciones</a> <a href="https://discord.gg/yXWedmuSxE">Soporte</a></div>
+<div class="footer-bottom">© 2026 EstrellaStudios · Suggestions Bot / BlommamPro</div></footer>
+</body></html>

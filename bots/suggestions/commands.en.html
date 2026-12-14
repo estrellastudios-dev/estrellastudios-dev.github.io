@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commands — Suggestions Bot · EstrellaStudios</title>
+<meta name="description" content="Commands · Manage ideas, votes and discussions on Discord. Customize your server with /panel.">
+<link rel="icon" href="../../assets/img/bots/suggestions.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="bot.css">
+<script defer src="../../assets/js/main.js"></script>
+<script defer src="bot.js"></script>
+</head>
+<body>
+<nav class="navbar"><div class="nav-container">
+<a href="../../index.html" class="brand"><img src="../../assets/img/logo.png" alt="" height="32">EstrellaStudios</a>
+<a class="language" hreflang="es" href="commands.html">Español</a>
+<button class="nav-toggle" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<ul class="nav-links"><li><a href="../../index.html">Home</a></li><li><a href="../">Bots</a></li><li><a href="index.en.html">Suggestions Bot</a></li><li><a href="commands.en.html">Commands</a></li></ul>
+</div></nav>
+<main class="container section">
+<div class="actions"><h1>Commands · Suggestions Bot</h1><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1244043863379808328&amp;scope=bot%20applications.commands">Invite bot</a></div>
+<div class="search-wrap"><input type="search" class="search-input" id="cmd-search" aria-label="Search" placeholder="Search commands…"></div>
+<div class="filters"><button class="filter-btn active" data-group="0">All</button><button class="filter-btn" data-group="1">Community</button><button class="filter-btn" data-group="2">Setup</button><button class="filter-btn" data-group="3">Moderation</button></div>
+<p hidden id="empty">No commands found.</p>
+<section class="cmd-category"><h2 class="cmd-title">Community</h2>
+<div class="cmd-grid"><div class="cmd-card"><code class="cmd-name">/sugerir /suggest</code><p>Submit an idea in a single field, up to 1,000 characters.</p></div>
+<div class="cmd-card"><code class="cmd-name">/help</code><p>View bot help.</p></div>
+<div class="cmd-card"><code class="cmd-name">/ping</code><p>Check latency.</p></div></div></section>
+<section class="cmd-category"><h2 class="cmd-title">Setup</h2>
+<div class="cmd-grid"><div class="cmd-card"><code class="cmd-name">/setup</code><p>Choose server channels and language.</p></div>
+<div class="cmd-card"><code class="cmd-name">/panel</code><p>Customize the design, chat mode, threads, private notifications and cooldown.</p></div>
+<div class="cmd-card"><code class="cmd-name">/setup-staff</code><p>Manage moderator roles.</p></div>
+<div class="cmd-card"><code class="cmd-name">/reset-setup</code><p>Reset settings while keeping suggestions and the blacklist.</p></div></div></section>
+<section class="cmd-category"><h2 class="cmd-title">Moderation</h2>
+<div class="cmd-grid"><div class="cmd-card"><code class="cmd-name">/suggestion_accept</code><p>Accept an idea and close voting.</p></div>
+<div class="cmd-card"><code class="cmd-name">/suggestion_deny</code><p>Decline an idea and close voting. You can include a reason.</p></div>
+<div class="cmd-card"><code class="cmd-name">/suggestion_blacklist_add</code><p>Block a user from submitting ideas.</p></div>
+<div class="cmd-card"><code class="cmd-name">/suggestion_blacklist_remove</code><p>Allow a user to submit ideas again.</p></div>
+<div class="cmd-card"><code class="cmd-name">/blacklist-list</code><p>View blocked users.</p></div></div></section>
+</main>
+<footer class="footer"><div class="actions"><a href="index.en.html">Suggestions Bot</a> <a href="commands.en.html">Commands</a> <a href="privacy.en.html">Privacy policy</a> <a href="terms.en.html">Terms and conditions</a> <a href="https://discord.gg/yXWedmuSxE">Support</a></div>
+<div class="footer-bottom">© 2026 EstrellaStudios · Suggestions Bot / BlommamPro</div></footer>
+</body></html>
