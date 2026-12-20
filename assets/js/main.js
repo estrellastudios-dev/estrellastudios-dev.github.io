@@ -25,7 +25,14 @@ if (documentCard) {
         anchor.textContent = heading.textContent;
         contents.append(anchor);
     });
-    documentCard.prepend(contents);
+    const layout = document.createElement('div');
+    layout.className = 'reading-layout';
+    documentCard.before(layout);
+    layout.append(contents, documentCard);
+    const desktop = window.matchMedia('(min-width: 901px)');
+    const adaptIndex = () => { contents.open = desktop.matches; };
+    desktop.addEventListener('change', adaptIndex);
+    adaptIndex();
 }
 
 const toggleMenu = document.querySelector('.nav-toggle');
@@ -39,4 +46,21 @@ if (toggleMenu) {
             toggleMenu.focus();
         }
     });
+}
+
+const studioLink = document.querySelector('.nav-links a[href$="#about"]');
+if (studioLink && document.getElementById('about')) {
+    const homeLink = document.querySelector('.nav-links a[href="index.html"]');
+    function markSection() {
+        const about = location.hash === '#about';
+        homeLink.classList.toggle('active', !about);
+        studioLink.classList.toggle('active', about);
+        (about ? homeLink : studioLink).removeAttribute('aria-current');
+        (about ? studioLink : homeLink).setAttribute('aria-current', 'location');
+    }
+    window.addEventListener('hashchange', markSection);
+    markSection();
+} else if (studioLink && location.pathname.includes('/estudio/')) {
+    studioLink.classList.add('active');
+    studioLink.setAttribute('aria-current', 'location');
 }
