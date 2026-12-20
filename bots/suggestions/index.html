@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="bot.css">
 <script defer src="../../assets/js/main.js"></script>
 <script defer src="bot.js"></script>
+<script defer src="status.js"></script>
 </head>
 <body id="top">
 <nav class="navbar" aria-label="Principal">
@@ -32,6 +33,15 @@
     <a href="terms.html">Términos</a>
 </div></nav>
 <main class="container section">
+<section class="live-status" aria-label="Estado del bot">
+    <strong role="status" data-state="unknown">Consultando estado…</strong>
+    <dl>
+        <div><dt>Servidores</dt><dd data-value="servers">—</dd></div>
+        <div><dt>Latencia</dt><dd data-value="ping">—</dd></div>
+        <div><dt>Tiempo activo</dt><dd data-value="uptime">—</dd></div>
+        <div><dt>Última actualización</dt><dd data-value="updated">—</dd></div>
+    </dl>
+</section>
 <div class="intro">
 <div><div class="identity"><img src="../../assets/img/bots/suggestions.png" width="54" height="54" alt="">Suggestions Bot</div>
 <h1>Cada gran cambio comienza con una idea.</h1>

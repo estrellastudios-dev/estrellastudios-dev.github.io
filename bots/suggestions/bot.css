@@ -93,3 +93,27 @@ summary { font-weight:600; }
     .thread::before { display:none; }
     .message .row button { flex:1; }
 }
+
+.live-status {
+    display:flex; align-items:center; gap:24px; margin-bottom:28px;
+    padding:18px 22px; border-radius:var(--radius); border:1px solid var(--color-border);
+    background:linear-gradient(110deg,#251943,var(--color-surface));
+}
+.live-status strong { display:flex; align-items:center; gap:10px; }
+.live-status strong::before {
+    content:""; flex:none; width:10px; height:10px; border-radius:50%;
+    background:currentColor; color:var(--signal,#e8e8f0); box-shadow:0 0 10px currentColor;
+}
+.live-status [data-state="online"] { --signal:#57f287; }
+.live-status [data-state="offline"] { --signal:#ff535d; }
+.live-status [data-state="reconnecting"] { --signal:#ffda55; }
+.live-status dl { flex:1; display:grid; grid-template-columns:1fr 1fr 1.45fr 1.9fr; gap:14px; }
+.live-status dt { color:var(--color-muted); font-size:.84rem; }
+.live-status dd { font-size:.94rem; font-weight:600; font-variant-numeric:tabular-nums; }
+@media(max-width:950px) {
+    .live-status { display:block; padding:16px; }
+    .live-status dl { margin-top:12px; grid-template-columns:1fr 1fr; }
+}
+@media(max-width:420px) {
+    .live-status dl > div:nth-child(n+3) { grid-column:1/-1; }
+}
