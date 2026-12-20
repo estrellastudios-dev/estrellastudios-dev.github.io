@@ -186,3 +186,18 @@ summary { font-weight:600; }
     .published .message { padding:10px; }
     .step h3 { font-size:.9rem; }
 }
+
+/* Guía de comandos */
+.cmd-note { margin:0 0 24px; max-width:84ch; color:var(--color-muted); }
+.cmd-note code,.cmd-card p code,.cmd-card strong { color:var(--color-text); }
+.hero-bot + .cmd-note { padding:18px 22px; background:var(--color-surface); border-left:3px solid var(--color-accent); border-radius:var(--radius-sm); max-width:none; }
+.cmd-grid.admin-guide { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.admin-guide .cmd-card:last-child { grid-column:1/-1; }
+.cmd-card h3 { font-size:1.08rem; margin:4px 0 10px; }
+.cmd-card p + p,.cmd-card .jump { margin-top:12px; }
+.usage { margin-top:16px; padding:12px; border-radius:var(--radius-sm); background:var(--color-bg); }
+.usage b { display:block; font-size:.8rem; color:var(--color-muted); }
+.usage code { font-size:.87rem; color:var(--color-accent); overflow-wrap:anywhere; }
+@media(max-width:720px) {
+    .cmd-grid.admin-guide { grid-template-columns:1fr; }
+}

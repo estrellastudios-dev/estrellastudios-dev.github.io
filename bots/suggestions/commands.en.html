@@ -36,25 +36,33 @@
 <div class="bot-header"><img class="bot-avatar" src="../../assets/img/bots/suggestions.png" alt="">
 <div><h1>Suggestions Bot commands</h1><p class="tagline">Search by name or topic, such as “threads”. Choose a category to narrow the results.</p></div></div>
 <a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1244043863379808328&amp;scope=bot%20applications.commands">Invite bot</a></header>
+<p class="cmd-note">To get started, a server administrator runs <code>/setup</code>. If the server is already configured and you just want to share an idea, use <code>/suggest</code>. The examples use the option names registered in Discord, which remain in Spanish. Replace the sample channels, users, roles and IDs with your own.</p>
 <div class="search-wrap"><input type="search" class="search-input" id="cmd-search" aria-label="Search" placeholder="Search commands…"></div>
-<div class="filters"><button class="filter-btn active" data-group="0">All</button><button class="filter-btn" data-group="1">Community</button><button class="filter-btn" data-group="2">Setup</button><button class="filter-btn" data-group="3">Moderation</button></div>
+<div class="filters"><button class="filter-btn active" data-group="0">All</button><button class="filter-btn" data-group="1">Community</button><button class="filter-btn" data-group="2">Administration</button><button class="filter-btn" data-group="3">Moderation</button></div>
 <p hidden id="empty">No matches. Try another word or select “All”.</p>
-<section class="cmd-category"><h2 class="cmd-title">Community</h2>
-<div class="cmd-grid"><div class="cmd-card"><code class="cmd-name">/sugerir /suggest</code><p>Submit an idea in a single field, up to 1,000 characters.</p></div>
-<div class="cmd-card"><code class="cmd-name">/help</code><p>View bot help.</p></div>
-<div class="cmd-card"><code class="cmd-name">/ping</code><p>Check latency.</p></div></div></section>
-<section class="cmd-category"><h2 class="cmd-title">Setup</h2>
-<div class="cmd-grid"><div class="cmd-card"><code class="cmd-name">/setup</code><p>Choose server channels and language.</p></div>
-<div class="cmd-card"><code class="cmd-name">/panel</code><p>Customize the design, chat mode, threads, private notifications and cooldown.</p></div>
-<div class="cmd-card"><code class="cmd-name">/setup-staff</code><p>Manage moderator roles.</p></div>
-<div class="cmd-card"><code class="cmd-name">/feedback</code><p>Administrators only. Send a suggestion, bug report or feature request directly to the developer. <a class="jump" href="index.en.html#feedback">How it works</a></p></div>
-<div class="cmd-card"><code class="cmd-name">/reset-setup</code><p>Reset settings while keeping suggestions and the blacklist.</p></div></div></section>
-<section class="cmd-category"><h2 class="cmd-title">Moderation</h2>
-<div class="cmd-grid"><div class="cmd-card"><code class="cmd-name">/suggestion_accept</code><p>Accept an idea and close voting.</p></div>
-<div class="cmd-card"><code class="cmd-name">/suggestion_deny</code><p>Decline an idea and close voting. You can include a reason.</p></div>
-<div class="cmd-card"><code class="cmd-name">/suggestion_blacklist_add</code><p>Block a user from submitting ideas.</p></div>
-<div class="cmd-card"><code class="cmd-name">/suggestion_blacklist_remove</code><p>Allow a user to submit ideas again.</p></div>
-<div class="cmd-card"><code class="cmd-name">/blacklist-list</code><p>View blocked users.</p></div></div></section>
+<section class="cmd-category"><h2 class="cmd-title">Everyone</h2>
+<div class="cmd-grid">
+<div class="cmd-card"><code class="cmd-name">/suggest · /sugerir</code><p>Opens a form for an idea of up to 1,000 characters. Once submitted, the bot posts it in the configured channel with upvote and downvote buttons. If the server has a cooldown, wait for it to expire before submitting another idea.</p></div>
+<div class="cmd-card"><code class="cmd-name">/help</code><p>Lists user and administrator commands and links to the privacy policy.</p></div>
+<div class="cmd-card"><code class="cmd-name">/ping</code><p>Shows the bot’s latency to Discord and its database in milliseconds, so you can see which connection may be slowing things down.</p></div>
+</div></section>
+<section class="cmd-category"><h2 class="cmd-title">Server administrators</h2>
+<div class="cmd-grid admin-guide">
+<div class="cmd-card"><code class="cmd-name">/setup</code><h3>Configure the server</h3><p>Choose a text channel for suggestions and select English or Spanish as the message language. Optionally, select a private channel under <code>logs</code> to record staff decisions. Set the channel permissions in Discord so only staff can view it.</p><div class="usage"><b>Example</b><code>/setup canal:#suggestions idioma:English logs:#staff-log</code></div></div>
+<div class="cmd-card"><code class="cmd-name">/setup-staff</code><h3>Manage moderator roles</h3><p>Select a role and choose Añadir (add) or Quitar (remove). Authorized roles can review suggestions and manage the blocklist. This does not grant server-wide administrator permissions.</p><div class="usage"><b>Example</b><code>/setup-staff rol:@Moderators accion:Añadir</code></div></div>
+<div class="cmd-card"><code class="cmd-name">/panel</code><h3>Customize suggestions</h3><p>Opens a private panel for 10 minutes. You can view settings and preview pending, accepted and denied suggestions without voting. To edit, vote on <strong>Top.gg or DiscoListing</strong> and select <strong>Verify vote</strong>. One platform is enough.</p><p>Change colors, text and thumbnails, enable chat submissions, control discussion threads and author DMs, or set a submission cooldown. <strong>Save</strong> applies changes to new or updated suggestions. <strong>Cancel</strong> discards the draft. <strong>Reset design</strong> only changes the draft until you save it.</p></div>
+<div class="cmd-card"><code class="cmd-name">/feedback</code><h3>Contact the developer</h3><p>Send a request or bug report of up to 1,500 characters to the developer’s private inbox. The message includes the server and administrator names and IDs. Each server can send one message every five minutes. No setup or vote is required.</p><a class="jump" href="index.en.html#feedback">How it works</a></div>
+<div class="cmd-card"><code class="cmd-name">/reset-setup</code><h3>Clear server settings</h3><p>Requires one vote on <strong>Top.gg or DiscoListing</strong>. You have 60 seconds to confirm or cancel. Confirming removes the bot’s settings for this server. Existing suggestions and the blocklist are preserved. Run <code>/setup</code> to configure the server again.</p></div>
+</div></section>
+<section class="cmd-category"><h2 class="cmd-title">Moderators and administrators</h2>
+<p class="cmd-note">Find the <strong>suggestion ID</strong> at the bottom of the post. Accepting or denying a pending suggestion updates its status and closes voting. When enabled, the bot logs the decision in the staff channel and sends the author a direct message.</p>
+<div class="cmd-grid">
+<div class="cmd-card"><code class="cmd-name">/suggestion_accept</code><p>Marks the suggestion as accepted and applies the configured color for accepted suggestions.</p><div class="usage"><b>Example</b><code>/suggestion_accept id:123</code></div></div>
+<div class="cmd-card"><code class="cmd-name">/suggestion_deny</code><p>Marks the suggestion as denied. The optional reason can be up to 1,000 characters and appears on the public suggestion post.</p><div class="usage"><b>Example</b><code>/suggestion_deny id:123 razon:A similar proposal already exists</code></div></div>
+<div class="cmd-card"><code class="cmd-name">/suggestion_blacklist_add</code><p>Prevents this user from submitting new suggestions on this server. They remain a server member.</p><div class="usage"><b>Example</b><code>/suggestion_blacklist_add usuario:@Alex</code></div></div>
+<div class="cmd-card"><code class="cmd-name">/suggestion_blacklist_remove</code><p>Removes the block so the user can submit suggestions again.</p><div class="usage"><b>Example</b><code>/suggestion_blacklist_remove usuario:@Alex</code></div></div>
+<div class="cmd-card"><code class="cmd-name">/blacklist-list</code><p>Lists blocked users five per page, including who blocked them, the date and the reason if available. Discord limits this command to administrators by default. To make it visible to a moderator role, also enable it in the command permissions.</p></div>
+</div></section>
 </main>
 <footer class="footer">
     <div class="container footer-grid">

@@ -36,25 +36,33 @@
 <div class="bot-header"><img class="bot-avatar" src="../../assets/img/bots/suggestions.png" alt="">
 <div><h1>Comandos de Suggestions Bot</h1><p class="tagline">Busca por nombre o por tema, por ejemplo «hilos». Si quieres acotar los resultados, elige una categoría.</p></div></div>
 <a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1244043863379808328&amp;scope=bot%20applications.commands">Invitar al bot</a></header>
+<p class="cmd-note">Para empezar, un administrador debe ejecutar <code>/setup</code>. Si solo quieres enviar una idea y el servidor ya está configurado, usa <code>/sugerir</code>. Los ejemplos muestran cómo rellenar las opciones de Discord. Sustituye los canales, usuarios, roles e identificadores por los de tu servidor.</p>
 <div class="search-wrap"><input type="search" class="search-input" id="cmd-search" aria-label="Buscar" placeholder="Buscar comandos…"></div>
-<div class="filters"><button class="filter-btn active" data-group="0">Todos</button><button class="filter-btn" data-group="1">Comunidad</button><button class="filter-btn" data-group="2">Configuración</button><button class="filter-btn" data-group="3">Moderación</button></div>
+<div class="filters"><button class="filter-btn active" data-group="0">Todos</button><button class="filter-btn" data-group="1">Comunidad</button><button class="filter-btn" data-group="2">Administración</button><button class="filter-btn" data-group="3">Moderación</button></div>
 <p hidden id="empty">No hay coincidencias. Prueba otra palabra o selecciona «Todos».</p>
-<section class="cmd-category"><h2 class="cmd-title">Comunidad</h2>
-<div class="cmd-grid"><div class="cmd-card"><code class="cmd-name">/sugerir /suggest</code><p>Envía una idea de hasta 1000 caracteres en un solo campo.</p></div>
-<div class="cmd-card"><code class="cmd-name">/help</code><p>Consulta la ayuda del bot.</p></div>
-<div class="cmd-card"><code class="cmd-name">/ping</code><p>Consulta la latencia.</p></div></div></section>
-<section class="cmd-category"><h2 class="cmd-title">Configuración</h2>
-<div class="cmd-grid"><div class="cmd-card"><code class="cmd-name">/setup</code><p>Elige los canales y el idioma del servidor.</p></div>
-<div class="cmd-card"><code class="cmd-name">/panel</code><p>Personaliza el diseño, el modo chat, los hilos, los avisos privados y el tiempo de espera.</p></div>
-<div class="cmd-card"><code class="cmd-name">/setup-staff</code><p>Gestiona los roles de moderación.</p></div>
-<div class="cmd-card"><code class="cmd-name">/feedback</code><p>Solo administradores. Envía una sugerencia, un reporte de error o una solicitud de función directamente al desarrollador. <a class="jump" href="index.html#feedback">Cómo funciona</a></p></div>
-<div class="cmd-card"><code class="cmd-name">/reset-setup</code><p>Restablece la configuración sin borrar sugerencias ni la lista negra.</p></div></div></section>
-<section class="cmd-category"><h2 class="cmd-title">Moderación</h2>
-<div class="cmd-grid"><div class="cmd-card"><code class="cmd-name">/suggestion_accept</code><p>Acepta una idea y cierra la votación.</p></div>
-<div class="cmd-card"><code class="cmd-name">/suggestion_deny</code><p>Deniega una idea y cierra la votación. Puedes indicar un motivo.</p></div>
-<div class="cmd-card"><code class="cmd-name">/suggestion_blacklist_add</code><p>Bloquea a un usuario para que no envíe sugerencias.</p></div>
-<div class="cmd-card"><code class="cmd-name">/suggestion_blacklist_remove</code><p>Permite que un usuario vuelva a sugerir.</p></div>
-<div class="cmd-card"><code class="cmd-name">/blacklist-list</code><p>Consulta la lista de usuarios bloqueados.</p></div></div></section>
+<section class="cmd-category"><h2 class="cmd-title">Para todos</h2>
+<div class="cmd-grid">
+<div class="cmd-card"><code class="cmd-name">/sugerir · /suggest</code><p>Abre un formulario para escribir una idea de hasta 1.000 caracteres. Al enviarla, el bot la publica en el canal configurado con botones para votar a favor o en contra. Si el servidor tiene un tiempo de espera entre sugerencias, tendrás que esperar antes de enviar otra.</p></div>
+<div class="cmd-card"><code class="cmd-name">/help</code><p>Muestra los comandos de usuario y administración e incluye un enlace a la política de privacidad.</p></div>
+<div class="cmd-card"><code class="cmd-name">/ping</code><p>Mide en milisegundos la conexión del bot con Discord y con la base de datos. Permite distinguir dónde se está produciendo una demora.</p></div>
+</div></section>
+<section class="cmd-category"><h2 class="cmd-title">Administración del servidor</h2>
+<div class="cmd-grid admin-guide">
+<div class="cmd-card"><code class="cmd-name">/setup</code><h3>Configurar el servidor</h3><p>Elige el canal de texto para las sugerencias y el idioma de los mensajes, Español o English. Puedes añadir un canal privado en la opción <code>logs</code> para registrar las decisiones del equipo. Configura los permisos de ese canal en Discord para que solo el equipo pueda verlo.</p><div class="usage"><b>Ejemplo</b><code>/setup canal:#sugerencias idioma:Español logs:#registro</code></div></div>
+<div class="cmd-card"><code class="cmd-name">/setup-staff</code><h3>Gestionar roles de moderación</h3><p>Selecciona un rol y elige Añadir o Quitar. Los miembros de un rol autorizado pueden resolver sugerencias y gestionar la lista de bloqueos. Esto no les concede permisos generales de administrador.</p><div class="usage"><b>Ejemplo</b><code>/setup-staff rol:@Moderación accion:Añadir</code></div></div>
+<div class="cmd-card"><code class="cmd-name">/panel</code><h3>Personalizar las sugerencias</h3><p>Abre un panel privado de 10 minutos. Puedes consultar los ajustes y previsualizar sugerencias pendientes, aceptadas o denegadas sin votar. Para editar, vota en <strong>Top.gg o DiscoListing</strong> y pulsa <strong>Verificar voto</strong>. Basta con una plataforma.</p><p>Puedes cambiar colores, textos y miniatura, activar el envío por chat, abrir hilos de debate, configurar los avisos privados al autor y ajustar el tiempo de espera. <strong>Guardar</strong> aplica los cambios a las sugerencias nuevas o actualizadas. <strong>Cancelar</strong> descarta el borrador. <strong>Restablecer diseño</strong> solo modifica el borrador hasta que lo guardes.</p></div>
+<div class="cmd-card"><code class="cmd-name">/feedback</code><h3>Contactar con el desarrollador</h3><p>Envía una petición o un reporte de hasta 1.500 caracteres al buzón privado del desarrollador. Se incluyen el nombre e ID del servidor y del administrador. Se admite un envío por servidor cada cinco minutos. No requiere configurar el servidor ni votar.</p><a class="jump" href="index.html#feedback">Cómo funciona</a></div>
+<div class="cmd-card"><code class="cmd-name">/reset-setup</code><h3>Borrar la configuración del servidor</h3><p>Requiere un voto en <strong>Top.gg o DiscoListing</strong>. Tienes 60 segundos para confirmar o cancelar. Si confirmas, se eliminan los ajustes del bot para ese servidor. Las sugerencias y la lista de bloqueos se conservan. Ejecuta <code>/setup</code> para volver a configurarlo.</p></div>
+</div></section>
+<section class="cmd-category"><h2 class="cmd-title">Moderación y administración</h2>
+<p class="cmd-note">Busca el <strong>ID de la sugerencia</strong> al pie de la publicación. Al aceptar o denegar una sugerencia pendiente, el bot actualiza su estado y cierra la votación. Si están habilitados, registra la decisión en el canal privado y avisa al autor por mensaje directo.</p>
+<div class="cmd-grid">
+<div class="cmd-card"><code class="cmd-name">/suggestion_accept</code><p>Marca la sugerencia como aceptada. El mensaje adopta el color configurado para ese estado.</p><div class="usage"><b>Ejemplo</b><code>/suggestion_accept id:123</code></div></div>
+<div class="cmd-card"><code class="cmd-name">/suggestion_deny</code><p>Marca la sugerencia como denegada. El motivo es opcional, admite hasta 1.000 caracteres y aparece en la publicación.</p><div class="usage"><b>Ejemplo</b><code>/suggestion_deny id:123 razon:Ya existe una propuesta similar</code></div></div>
+<div class="cmd-card"><code class="cmd-name">/suggestion_blacklist_add</code><p>Impide que esa persona envíe nuevas sugerencias en este servidor. Sigue siendo miembro del servidor.</p><div class="usage"><b>Ejemplo</b><code>/suggestion_blacklist_add usuario:@Alex</code></div></div>
+<div class="cmd-card"><code class="cmd-name">/suggestion_blacklist_remove</code><p>Quita el bloqueo y permite que esa persona vuelva a enviar sugerencias.</p><div class="usage"><b>Ejemplo</b><code>/suggestion_blacklist_remove usuario:@Alex</code></div></div>
+<div class="cmd-card"><code class="cmd-name">/blacklist-list</code><p>Muestra los usuarios bloqueados en páginas de cinco, quién aplicó cada bloqueo, la fecha y el motivo si existe. Discord restringe este comando a administradores de forma predeterminada. Para que un rol de moderación lo vea, habilítalo también en los permisos del comando.</p></div>
+</div></section>
 </main>
 <footer class="footer">
     <div class="container footer-grid">
